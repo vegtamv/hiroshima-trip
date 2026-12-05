@@ -1456,8 +1456,8 @@
         </div>
 
         <div class="mode-switch" role="group" aria-label="이동수단 기준 선택">
-          <button class="mode-btn active" data-mode="car">🚗 렌터카 기준</button>
-          <button class="mode-btn" data-mode="transit">🚆 대중교통 기준</button>
+          <button class="mode-btn" data-mode="car">🚗 렌터카 기준</button>
+          <button class="mode-btn active" data-mode="transit">🚆 대중교통 기준</button>
         </div>
       </div>
 
@@ -2069,9 +2069,9 @@
       maxZoom: 18
     });
 
-    tileEsri.addTo(map);
+    tileOsm.addTo(map);
     L.control.layers(
-      { '도로·관광 지도 (Esri)': tileEsri, '기본 지도 (OSM)': tileOsm, '일본 상세 지도 (GSI)': tileGsi },
+      { '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri, '일본 상세 지도 (GSI)': tileGsi },
       null,
       { position: 'topright' }
     ).addTo(map);
@@ -2089,7 +2089,7 @@
     const gMarkerById = {};
 
     let currentDay = 'all';
-    let currentMode = 'car';
+    let currentMode = 'transit';
     let selectedItemId = null;
 
     function getGoogleSpotUrl(item) {
