@@ -259,12 +259,98 @@
       highlights: ['후쿠오카 18:00 출발 → 청주 19:20 도착 (TW226)', '하카타역에서 국제선 직행버스 15분 만에 공항 도착', '면세점 명란젓·하카타 토오리몬·로이스 마지막 쇼핑'],
       stay: '수속·탑승 2시간',
       tip: '1월 1일 오후는 귀국 승객이 몰려 보안검색 줄이 길 수 있으니 출발 2시간 10분 전 도착을 권장합니다.'
+    },
+
+    // ================= JEJU =================
+    'j-d1-1': {
+      wiki: [['en', 'Jeju_International_Airport']],
+      highlights: ['청주공항에서 1시간 10분 국내선 직항', '여권·입국심사 없이 10분 만에 수하물 찾고 바로 출발', '렌터카 하우스 셔틀(5~10분) 또는 급행버스 직행'],
+      stay: '도착·인수 40분',
+      tip: '연말 성수기 렌터카 인수는 대기 시간이 생길 수 있으니 모바일 사전 체크인 기능을 미리 완료해 두세요.'
+    },
+    'j-d1-2': {
+      wiki: [['en', 'Aewol'], ['ko', '애월읍']],
+      highlights: ['겨울에도 맑고 투명한 에메랄드빛 한담해안산책로', '바다 전망 카페거리(노티드·랜디스·봄날 등)', '따끈한 제주 고기국수와 문어 해물라면 점심'],
+      stay: '약 2시간 30분',
+      tip: '바람이 강하게 부는 날이 많으니 얇은 모자나 바람막이 외투를 챙기면 산책이 훨씬 쾌적합니다.'
+    },
+    'j-d1-3': {
+      wiki: [['en', 'Hyeopjae_Beach'], ['ko', '오설록_티_뮤지엄']],
+      highlights: ['비양도가 정면으로 보이는 협재 해수욕장 겨울 바다', '푸른 겨울 녹차밭이 펼쳐진 오설록 티 뮤지엄', '진한 말차 아이스크림 & 녹차 롤케이크 디저트'],
+      stay: '약 2시간 30분',
+      tip: '오설록 옆 이니스프리 제주하우스까지 함께 둘러보고, 곶자왈 산책로에서 사진을 남겨보세요.'
+    },
+    'j-d1-4': {
+      wiki: [['en', 'Jeju_Black_pig'], ['ko', '제주흑돼지']],
+      highlights: ['연탄불에 두툼하게 구워 멜젓에 찍어 먹는 제주 흑돼지 근고기', '겨울 밤 애월·협재 오션뷰 숙소에서 1박차 휴식'],
+      stay: '저녁·1박',
+      tip: '인기 흑돼지 식당(숙성도 등)은 캐치테이블 원격 줄서기를 미리 걸어두면 대기 시간을 크게 줄일 수 있습니다.'
+    },
+    'j-d2-1': {
+      wiki: [['en', 'Hallasan'], ['ko', '1100고지_습지']],
+      highlights: ['등산 없이 차·버스로 만나는 한라산 겨울 상고대·눈꽃 설경', '평탄한 나무 데크길(20~30분 코스)로 초행자도 부담 없음', '기상 통제 시 어리목·사려니숲길로 유연하게 대체'],
+      stay: '약 1시간 30분',
+      tip: '겨울 1100고지 주차장은 오전 10시 이후 매우 혼잡하니 9시~9시 30분 도착을 추천합니다!'
+    },
+    'j-d2-2': {
+      wiki: [['ko', '카멜리아_힐'], ['en', 'Camellia_japonica']],
+      highlights: ['12월 말~1월 초 절정을 맞는 동양 최대 동백 수목원', '바닥까지 붉게 물든 동백꽃 길과 온실 카페', '중문 통갈치조림·전복뚝배기 점심과 완벽한 연계'],
+      stay: '약 2시간 30분',
+      tip: '입장권은 네이버 예약·제주패스 등으로 1시간 전 미리 구매하면 현장가보다 저렴하게 입장할 수 있습니다.'
+    },
+    'j-d2-3': {
+      wiki: [['en', 'Sanbangsan'], ['ko', '산방산']],
+      highlights: ['산방산 암벽이 정면으로 보이는 국내 유일 천연 탄산 노천탕', '피부에 탄산 기포가 뽀글뽀글 올라오는 특별한 온천수', '연말연시 연중무휴 정상 영업'],
+      stay: '약 2시간',
+      tip: '야외 노천탕은 수영복 착용이 필수입니다(현장 대여 가능하지만 개인 수영복 지참 시 비용 절약!).'
+    },
+    'j-d2-4': {
+      wiki: [['ko', '서귀포_매일올레시장'], ['en', 'Seogwipo']],
+      highlights: ['겨울 제철 대방어회 · 딱새우회 · 흑돼지 꼬치 · 마농치킨', '활기찬 서귀포 야시장 먹거리 투어', '중문·서귀포 호텔에서 2박차 숙박'],
+      stay: '저녁·2박',
+      tip: '시장에서 회와 먹거리를 포장해 호텔에서 편하게 즐기는 것도 아주 인기 있는 코스입니다.'
+    },
+    'j-d3-1': {
+      wiki: [['en', 'Camellia_japonica'], ['ko', '남원읍']],
+      highlights: ['동글동글한 애기동백 나무가 가득한 겨울 제주 최고 포토 스팟', '인근 감귤밭 체험 및 따뜻한 수제 귤차 카페'],
+      stay: '약 2시간',
+      tip: '오전 10시 전후 방문하면 빛이 예쁘고 대기 줄 없이 동백 포토존에서 인생샷을 남길 수 있습니다.'
+    },
+    'j-d3-2': {
+      wiki: [['en', 'Seopjikoji'], ['ko', '섭지코지']],
+      highlights: ['탁 트인 해안 절벽과 등대, 바다 건너 성산일출봉 절경', '성산 해녀의집 전복죽·성게미역국 점심', '광치기해변 검은 모래 해변 산책'],
+      stay: '약 2시간 30분',
+      tip: '섭지코지는 바닷바람이 매우 세므로 장갑과 목도리를 꼭 착용하고 산책하세요.'
+    },
+    'j-d3-3': {
+      wiki: [['en', 'Seongsan_Ilchulbong']],
+      highlights: ['유네스코 세계자연유산 성산일출봉 해넘이 감상', '12/31 밤 성산일출축제 연말 분위기 체험', '1/1 새해 일출을 위해 성산 인근에서 3박차 숙박'],
+      stay: '해넘이·3박',
+      tip: '12/31 밤 성산 인근에 묵으면 다음 날 새벽 교통체증 없이 걸어서 일출 명당에 갈 수 있습니다.'
+    },
+    'j-d4-1': {
+      wiki: [['en', 'Seongsan_Ilchulbong']],
+      highlights: ['2027년 1월 1일 오전 7시 36분경 새해 첫 일출!', '성산일출봉 정상 또는 무료 광치기해변에서 바다 일출 감상'],
+      stay: '약 1시간 30분',
+      tip: '1월 1일 성산일출봉 정상 등반은 사전 예약/인원 제한이 걸릴 수 있으니 광치기해변 일출도 훌륭한 대안입니다.'
+    },
+    'j-d4-2': {
+      wiki: [['ko', '함덕해수욕장'], ['en', 'Jeju_Island']],
+      highlights: ['일출 후 뜨끈한 제주 고사리해장국 또는 보말칼국수 아침', '겨울에도 에메랄드빛이 빛나는 함덕 서우봉 해변 & 오션뷰 카페'],
+      stay: '약 2시간 30분',
+      tip: '함덕 해변 델문도 카페는 바다 바로 위에 지어져 새해 첫 커피를 마시기에 최고입니다.'
+    },
+    'j-d4-3': {
+      wiki: [['ko', '제주동문재래시장'], ['en', 'Jeju_International_Airport']],
+      highlights: ['한라봉·레드향·천혜향·오메기떡·감귤초콜릿 선물 쇼핑', '공항에서 차로 12분 거리라 마지막 코스로 완벽', '18:00 제주 출발 → 19:10 청주공항 도착'],
+      stay: '쇼핑·귀국',
+      tip: '한라봉·레드향 상자는 시장에서 택배로 집에 바로 보내면 두 손 가볍게 비행기에 탈 수 있습니다!'
     }
   };
 
   // Detect which page we are on
   const path = location.pathname.toLowerCase();
-  const pagePrefix = path.includes('sapporo') ? 's-' : path.includes('fukuoka') ? 'f-' : '';
+  const pagePrefix = path.includes('sapporo') ? 's-' : path.includes('fukuoka') ? 'f-' : path.includes('jeju') ? 'j-' : '';
   const wikiCache = {};
 
   function getDetailKey(itemId) {
@@ -684,10 +770,69 @@
     });
   }
 
+  // Inject Accommodation-by-Night Summary + Compare Link into each destination page
+  const STAY_PLANS = {
+    '': {
+      title: '숙박 일차별 추천 (히로시마 3박)',
+      nights: [
+        '<b>1박차 (12/29 화):</b> 히로시마 시내 가미야초·혼도리 (비즈니스 호텔, 1인 약 9~11만 원)',
+        '<b>2박차 (12/30 수):</b> 히로시마 시내 연박 <i>또는</i> 미야하마 온천 료칸 1박 업그레이드',
+        '<b>3박차 (12/31 목):</b> 히로시마 시내 (1/1 슈케이엔·공항 리무진 이동 편리)'
+      ]
+    },
+    's-': {
+      title: '숙박 일차별 추천 (삿포로 2박 + 노보리베츠 료칸 1박)',
+      nights: [
+        '<b>1박차 (12/29 화):</b> 삿포로역 또는 오도리·스스키노 시내 호텔 (1인 약 11~14만 원)',
+        '<b>2박차 (12/30 수):</b> 삿포로 시내 연박 (오타루·조잔케이 당일치기 거점)',
+        '<b>3박차 (12/31 목):</b> 노보리베츠 온천 료칸 1박 (조·석식 2식 포함 · 연말 휴무 완벽 해결!)'
+      ]
+    },
+    'f-': {
+      title: '숙박 일차별 추천 (하카타 2박 + 유후인 료칸 1박)',
+      nights: [
+        '<b>1박차 (12/29 화):</b> 하카타역 인근 시내 호텔 (공항 15분 · 다자이후·유후인 버스 최적)',
+        '<b>2박차 (12/30 수):</b> 유후인 프라이빗 노천탕 온천 료칸 1박 (조·석식 가이세키 포함)',
+        '<b>3박차 (12/31 목):</b> 하카타역 인근 시내 호텔 (1/1 라라포트·공항 이동 편리)'
+      ]
+    },
+    'j-': {
+      title: '숙박 일차별 추천 (서부 1박 + 남부 1박 + 성산 1박)',
+      nights: [
+        '<b>1박차 (12/29 화):</b> 서부 애월·협재 오션뷰 호텔/펜션 (1인 약 7~9만 원)',
+        '<b>2박차 (12/30 수):</b> 서귀포 중문·산방산 인근 리조트/호텔 (1인 약 8~11만 원)',
+        '<b>3박차 (12/31 목):</b> 성산일출봉 바로 인근 숙소 (1/1 새해 일출 도보 접근!)'
+      ]
+    }
+  };
+
+  function injectStaySummary() {
+    const totalBox = document.querySelector('.total-budget');
+    const stay = STAY_PLANS[pagePrefix];
+    if (!totalBox || !stay || document.getElementById('stay-plan-box')) return;
+
+    const div = document.createElement('div');
+    div.id = 'stay-plan-box';
+    div.style.cssText = 'margin-top:20px; background:#ffffff; border:1px solid #d6e0ea; border-radius:12px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;';
+    div.innerHTML = `
+      <div style="flex:1; min-width:260px;">
+        <h4 style="font-size:1rem; font-weight:800; color:#102433; margin-bottom:6px;">🏨 ${stay.title}</h4>
+        <div style="font-size:0.86rem; color:#4e6272; line-height:1.75;">
+          ${stay.nights.join('<br />')}
+        </div>
+      </div>
+      <a href="compare.html" style="text-decoration:none; background:#1b5e7a; color:#ffffff; padding:10px 16px; border-radius:8px; font-size:0.86rem; font-weight:700; white-space:nowrap;">
+        4개 여행지 예산·일정 한눈에 비교 ↗
+      </a>
+    `;
+    totalBox.parentNode.insertBefore(div, totalBox);
+  }
+
   // Observe DOM updates (when user switches Day tabs, Mode, or Spot category filters)
   function initEnhancers() {
     enhanceTimetable();
     enhanceSpots();
+    injectStaySummary();
 
     const tlContainer = document.getElementById('timetable-container');
     if (tlContainer) {
