@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>청주 ⇄ 후쿠오카·유후인 3박 4일 연말연시·온천 여행 플래너 (12/29~1/1)</title>
+  <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg-canvas: #f4f7f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e8eff1;
+      --ink-primary: #102433;
+      --ink-secondary: #4e6272;
+      --ink-muted: #728594;
+      --border-hairline: #d6e0e6;
+      --accent-sea: #1a6672;
+      --accent-sea-soft: #e2f1f3;
+      --accent-torii: #c23b2b;
+      --accent-torii-soft: #fcebe9;
+      --accent-onsen: #2c7a5b;
+      --accent-onsen-soft: #e4f4ed;
+      --accent-sunset: #b96f20;
+      --accent-sunset-soft: #fbf1e4;
+      --day1: #1a6672;
+      --day2: #2c7a5b;
+      --day3: #c23b2b;
+      --day4: #b96f20;
+      --font-serif: 'NanumSquare', sans-serif;
+      --font-sans: 'NanumSquare', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .city-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      gap: 2px;
+    }
+
+    .city-tab {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .city-tab:hover { color: var(--ink-primary); }
+    .city-tab.active { background: var(--ink-primary); color: #ffffff; }
+
+    .brand-dates { font-size: 0.84rem; color: var(--accent-sea); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero { background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); padding: 38px 0 34px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: end; }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc { color: var(--ink-secondary); font-size: 0.98rem; max-width: 62ch; margin-bottom: 20px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+    .pill.onsen { background: var(--accent-onsen-soft); color: var(--accent-onsen); }
+    .pill.holiday { background: var(--accent-torii-soft); color: var(--accent-torii); }
+
+    /* Flight Strip */
+    .flight-strip {
+      background: var(--ink-primary);
+      color: #f4f7fa;
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .flight-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #a9c3d4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+    }
+    .flight-leg { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 12px; }
+    .flight-date { font-size: 0.82rem; color: #a9c3d4; font-variant-numeric: tabular-nums; }
+    .flight-date strong { display: block; color: #ffffff; font-size: 0.92rem; }
+    .flight-route { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+    .airport { line-height: 1.25; }
+    .airport-code { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.02em; }
+    .airport-time { font-size: 0.86rem; color: #d6e6f0; }
+    .flight-line { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.28); position: relative; min-width: 36px; }
+    .flight-line::after {
+      content: '✈';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ink-primary);
+      padding: 0 6px;
+      font-size: 0.8rem;
+      color: #8cc5dd;
+    }
+    .flight-no { font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,0.12); color: #e6f2f8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .flight-note { font-size: 0.8rem; color: #a9c3d4; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; line-height: 1.6; }
+
+    /* Sections */
+    .section { padding: 46px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .section-head h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); }
+    .section-head p { color: var(--ink-secondary); font-size: 0.94rem; margin-top: 4px; }
+
+    /* Beginner Guide */
+    .beginner-guide {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .beginner-guide-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .beginner-guide-head h3 { font-size: 1.06rem; font-weight: 800; color: var(--ink-primary); }
+    .beginner-guide-head span { font-size: 0.82rem; color: var(--accent-sea); font-weight: 700; }
+    .guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .guide-card { background: var(--bg-canvas); border-radius: 8px; padding: 12px 14px; font-size: 0.83rem; line-height: 1.68; color: var(--ink-secondary); }
+    .guide-card strong { display: block; color: var(--ink-primary); font-size: 0.88rem; margin-bottom: 4px; }
+
+    /* Workspace */
+    .workspace { display: grid; grid-template-columns: minmax(420px, 1.05fr) 1fr; gap: 24px; align-items: start; }
+    .controls-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .day-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .day-tab {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .day-tab:hover { border-color: var(--ink-secondary); color: var(--ink-primary); }
+    .day-tab.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+    .day-tab[data-day="1"].active { background: var(--day1); border-color: var(--day1); }
+    .day-tab[data-day="2"].active { background: var(--day2); border-color: var(--day2); }
+    .day-tab[data-day="3"].active { background: var(--day3); border-color: var(--day3); }
+    .day-tab[data-day="4"].active { background: var(--day4); border-color: var(--day4); }
+
+    .mode-switch { display: inline-flex; background: var(--bg-subtle); padding: 3px; border-radius: 8px; border: 1px solid var(--border-hairline); }
+    .mode-btn {
+      border: none; background: transparent; padding: 6px 12px; border-radius: 6px;
+      font-size: 0.84rem; font-weight: 700; color: var(--ink-secondary); cursor: pointer; font-family: inherit;
+    }
+    .mode-btn.active { background: var(--bg-surface); color: var(--ink-primary); box-shadow: 0 1px 3px rgba(16,36,51,0.1); }
+
+    /* Timetable */
+    .timetable-wrap { display: flex; flex-direction: column; gap: 20px; }
+    .day-group { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; overflow: hidden; }
+    .day-group-header { padding: 14px 18px; border-bottom: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .day-group-title { display: flex; align-items: center; gap: 10px; }
+    .day-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .day-group-title h3 { font-size: 1.02rem; font-weight: 800; }
+    .day-group-sub { font-size: 0.82rem; color: var(--ink-secondary); }
+
+    .timeline-item {
+      display: grid; grid-template-columns: 78px 1fr; gap: 14px; padding: 15px 18px;
+      border-bottom: 1px solid #edf2f6; cursor: pointer; transition: background 0.15s;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-item:hover { background: #f7fafc; }
+    .timeline-item.selected { background: var(--accent-sea-soft); }
+
+    .tl-time { font-size: 0.84rem; font-weight: 800; color: var(--ink-primary); font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .tl-duration { display: block; font-size: 0.75rem; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+    .tl-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+    .tl-title { font-size: 0.96rem; font-weight: 800; color: var(--ink-primary); }
+
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .badge.spot { background: var(--accent-sea-soft); color: var(--accent-sea); }
+    .badge.onsen { background: var(--accent-onsen-soft); color: var(--accent-onsen); }
+    .badge.food { background: var(--accent-sunset-soft); color: var(--accent-sunset); }
+    .badge.alert { background: var(--accent-torii-soft); color: var(--accent-torii); }
+    .badge.move { background: var(--bg-subtle); color: var(--ink-secondary); }
+
+    .tl-desc { font-size: 0.87rem; color: var(--ink-secondary); margin-bottom: 8px; }
+    .tl-transit {
+      font-size: 0.83rem; color: var(--ink-primary); background: var(--bg-canvas);
+      border-left: 3px solid var(--accent-sea); padding: 8px 11px; border-radius: 0 6px 6px 0; line-height: 1.7;
+    }
+    .tl-transit.car-mode { border-left-color: var(--accent-sunset); }
+
+    /* Sticky Map */
+    .map-panel { position: sticky; top: 70px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; overflow: hidden; }
+    .map-toolbar { padding: 12px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .map-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-secondary); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .map-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .map-reset-btn {
+      border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-primary);
+      padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .map-reset-btn:hover { background: var(--bg-subtle); }
+
+    .gmap-btn {
+      border: 1px solid #c5daf0; background: #eef5fc; color: #1558b0; padding: 5px 10px; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .gmap-btn:hover { background: #dceafb; }
+
+    .gmap-key-bar { display: none; padding: 10px 16px; background: #f5f9fd; border-bottom: 1px solid var(--border-hairline); gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; }
+    .gmap-key-bar.open { display: flex; }
+    .gmap-key-bar input { flex: 1; min-width: 180px; padding: 6px 10px; border: 1px solid var(--border-hairline); border-radius: 6px; font-size: 0.82rem; font-family: inherit; }
+
+    #trip-map { width: 100%; height: 580px; z-index: 1; }
+    #google-map { width: 100%; height: 580px; display: none; }
+    .map-footer-tip { padding: 10px 16px; font-size: 0.8rem; color: var(--ink-muted); background: #fafcfd; border-top: 1px solid var(--border-hairline); }
+
+    /* Holiday & Onsen */
+    .dual-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 22px 24px; }
+    .panel h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; }
+    .panel-sub { font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 16px; }
+
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.status-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.86rem; }
+    table.status-table th, table.status-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #edf2f6; }
+    table.status-table th { color: var(--ink-secondary); font-weight: 700; background: #f8fafc; font-variant-numeric: tabular-nums; }
+    table.status-table td.center, table.status-table th.center { text-align: center; }
+
+    .st-open { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--accent-onsen-soft); color: var(--accent-onsen); font-weight: 700; font-size: 0.78rem; }
+    .st-closed { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--accent-torii-soft); color: var(--accent-torii); font-weight: 700; font-size: 0.78rem; }
+    .st-special { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--accent-sunset-soft); color: var(--accent-sunset); font-weight: 700; font-size: 0.78rem; }
+
+    .onsen-list { display: flex; flex-direction: column; gap: 14px; }
+    .onsen-item { padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border-hairline); background: #fbfdfc; }
+    .onsen-item.featured { border-color: #b7dfd2; background: #f2faf7; }
+    .onsen-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .onsen-item h4 { font-size: 0.98rem; font-weight: 800; color: var(--ink-primary); }
+    .onsen-meta { font-size: 0.82rem; color: var(--ink-secondary); margin-bottom: 6px; }
+    .onsen-desc { font-size: 0.85rem; color: var(--ink-secondary); }
+
+    /* Spots */
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn {
+      border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-secondary);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .filter-btn.active { background: var(--accent-sea); border-color: var(--accent-sea); color: #ffffff; }
+
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .spot-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .spot-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .spot-card h4 { font-size: 1rem; font-weight: 800; color: var(--ink-primary); }
+    .spot-area { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
+    .spot-desc { font-size: 0.86rem; color: var(--ink-secondary); }
+    .spot-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #edf2f6; font-size: 0.82rem; }
+    .spot-fee { color: var(--ink-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .locate-btn { border: none; background: var(--accent-sea-soft); color: var(--accent-sea); padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .locate-btn:hover { background: #cbe5e9; }
+
+    /* Cost Calculator */
+    .calc-controls {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px;
+      padding: 18px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 22px;
+    }
+    .control-group label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 8px; }
+    .segmented { display: flex; gap: 6px; }
+    .seg-btn {
+      flex: 1; border: 1px solid var(--border-hairline); background: var(--bg-canvas); color: var(--ink-primary);
+      padding: 7px 8px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .seg-btn.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--accent-sea); }
+    .range-val { font-size: 0.88rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .compare-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .compare-card.winner { border: 2px solid var(--accent-sea); }
+    .compare-card.winner.car { border-color: var(--accent-sunset); }
+    .compare-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .compare-title h3 { font-size: 1.15rem; font-weight: 800; }
+    .compare-title p { font-size: 0.84rem; color: var(--ink-secondary); margin-top: 2px; }
+
+    .winner-tag { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-sea-soft); color: var(--accent-sea); white-space: nowrap; }
+    .compare-card.winner.car .winner-tag { background: var(--accent-sunset-soft); color: var(--accent-sunset); }
+
+    .price-headline { padding: 14px 16px; border-radius: 8px; background: var(--bg-canvas); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-variant-numeric: tabular-nums; }
+    .price-krw { font-size: 1.55rem; font-weight: 800; color: var(--ink-primary); }
+    .price-sub { font-size: 0.85rem; color: var(--ink-secondary); }
+
+    .cost-rows { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; }
+    .cost-rows li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px dashed #e2e9f0; font-variant-numeric: tabular-nums; }
+    .cost-rows li:last-child { border-bottom: none; padding-bottom: 0; }
+    .cost-label { color: var(--ink-secondary); }
+    .cost-amount { font-weight: 700; color: var(--ink-primary); text-align: right; }
+
+    .pros-cons { font-size: 0.86rem; color: var(--ink-secondary); background: #f9fbfd; padding: 14px 16px; border-radius: 8px; line-height: 1.72; display: flex; flex-direction: column; gap: 10px; }
+    .pros-cons p { margin: 0; }
+    .pros-cons strong { color: var(--ink-primary); }
+
+    .verdict-box { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 20px 24px; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 130px; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 14px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .bar-fill.car { background: var(--accent-sunset); }
+    .bar-fill.transit { background: var(--accent-sea); }
+    .verdict-text { margin-top: 14px; padding-top: 14px; border-top: 1px solid #edf2f6; font-size: 0.92rem; color: var(--ink-primary); }
+
+    .total-budget { margin-top: 20px; background: var(--ink-primary); color: #f4f7fa; border-radius: 12px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .total-budget h4 { font-size: 1.12rem; margin-bottom: 4px; }
+    .total-budget p { font-size: 0.84rem; color: #a9c3d4; }
+    .total-numbers { display: flex; gap: 24px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+    .total-num-block span { display: block; font-size: 0.78rem; color: #a9c3d4; }
+    .total-num-block strong { font-size: 1.25rem; color: #ffffff; }
+
+    footer { border-top: 1px solid var(--border-hairline); padding: 28px 0 42px; font-size: 0.83rem; color: var(--ink-muted); }
+
+    .custom-pin {
+      width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-weight: 800; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(16, 36, 51, 0.35); font-family: var(--font-sans);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .workspace, .dual-grid, .compare-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+      .map-panel { position: static; }
+      #trip-map, #google-map { height: 420px; }
+    }
+
+    @media (max-width: 640px) {
+      .container, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      .topbar-inner { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+      .brand-wrap { width: 100%; justify-content: space-between; }
+      .nav-links { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 4px; }
+      .nav-links a { white-space: nowrap; font-size: 0.84rem; padding: 5px 10px; background: var(--bg-canvas); }
+      .hero { padding: 28px 0 26px; }
+      .hero h1 { font-size: 1.62rem; line-height: 1.35; }
+      .section { padding: 34px 0; }
+      .section-head h2 { font-size: 1.35rem; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .flight-strip { padding: 16px; }
+      .flight-strip-header { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .flight-leg { grid-template-columns: 1fr; gap: 8px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.12); }
+      .flight-leg:last-of-type { border-bottom: none; padding-bottom: 0; }
+      .flight-no { justify-self: start; }
+      .controls-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .day-tabs, .filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .day-tab, .filter-btn { white-space: nowrap; flex-shrink: 0; }
+      .mode-switch { width: 100%; }
+      .mode-btn { flex: 1; padding: 8px 10px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 6px; padding: 14px 16px; }
+      .tl-time { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--accent-sea); }
+      .tl-duration { margin-top: 0; background: var(--bg-subtle); padding: 1px 7px; border-radius: 4px; }
+      #trip-map, #google-map { height: 360px; }
+      .panel, .compare-card, .verdict-box, .total-budget { padding: 18px 16px; }
+      .cost-rows li { flex-direction: column; gap: 2px; }
+      .cost-amount { text-align: left; }
+      .bar-row { grid-template-columns: 74px 1fr 90px; gap: 8px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="city-switcher" aria-label="여행지 버전 전환">
+          <a class="city-tab" href="index.html">히로시마</a>
+          <a class="city-tab" href="sapporo.html">삿포로·홋카이도</a>
+          <a class="city-tab active" href="fukuoka.html">후쿠오카·유후인</a>
+        </div>
+        <span class="brand-dates">2026.12.29(화) — 2027.01.01(금)</span>
+      </div>
+      <nav class="nav-links" aria-label="주요 섹션 이동">
+        <a href="#schedule-map">일정 · 지도</a>
+        <a href="#holiday-onsen">연말영업 · 온천</a>
+        <a href="#spots">관광지 · 미식</a>
+        <a href="#compare">자차 vs 대중교통</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>후쿠오카와 유후인·벳푸,<br />연말연시 3박 4일 온천 여정</h1>
+          <p class="hero-desc">
+            청주공항 직항으로 가장 가깝고 알차게 즐기는 규슈 식도락·온천 코스입니다.<br />
+            12/31~1/3 다자이후 차량 통제와 유후인 상점가 휴무를 피해 12/29 다자이후, 12/30 유후인 료칸 1박으로 배치했습니다.<br />
+            초행자용 단계별 이동법과 렌터카·대중교통 비용 비교까지 한 화면에 담았습니다.
+          </p>
+          <div class="hero-tags">
+            <span class="pill holiday">12/29 다자이후 · 12/30 유후인 최적 배치</span>
+            <span class="pill onsen">유후인 료칸 1박 + 벳푸 지옥온천</span>
+            <span class="pill">후쿠오카 · 다자이후 · 유후인 · 벳푸</span>
+          </div>
+        </div>
+
+        <!-- Flight Strip -->
+        <div class="flight-strip" aria-label="청주 후쿠오카 항공편 정보">
+          <div class="flight-strip-header">
+            <span>에어로케이 / 티웨이 매일 직항</span>
+            <span>비행 약 1시간 20분~40분 (시차 없음)</span>
+          </div>
+          <div class="flight-leg">
+            <div class="flight-date">
+              <strong>12/29 (화)</strong>
+              출국 (꽉 찬 일정)
+            </div>
+            <div class="flight-route">
+              <div class="airport">
+                <div class="airport-code">CJJ</div>
+                <div class="airport-time">청주 06:35</div>
+              </div>
+              <div class="flight-line"></div>
+              <div class="airport">
+                <div class="airport-code">FUK</div>
+                <div class="airport-time">후쿠오카 08:15</div>
+              </div>
+            </div>
+            <span class="flight-no">RF332</span>
+          </div>
+          <div class="flight-leg">
+            <div class="flight-date">
+              <strong>01/01 (금)</strong>
+              귀국 (꽉 찬 일정)
+            </div>
+            <div class="flight-route">
+              <div class="airport">
+                <div class="airport-code">FUK</div>
+                <div class="airport-time">후쿠오카 18:00</div>
+              </div>
+              <div class="flight-line"></div>
+              <div class="airport">
+                <div class="airport-code">CJJ</div>
+                <div class="airport-time">청주 19:20</div>
+              </div>
+            </div>
+            <span class="flight-no">TW226</span>
+          </div>
+          <div class="flight-note">
+            에어로케이(출국 06:35 / 귀국 08:35)와 티웨이(출국 15:35 / 귀국 18:00)를 편도 조합하면 가장 알찹니다.<br />
+            동일 항공사 왕복 시 티웨이(15:35 출국 / 18:00 귀국)가 귀국 날 여유롭습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Timetable & Map -->
+  <section class="section" id="schedule-map">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>3박 4일 타임테이블 &amp; 인터랙티브 지도</h2>
+          <p>일정 항목을 클릭하면 지도에서 해당 위치로 이동합니다.<br />상단 토글로 대중교통과 렌터카 기준 세부 동선을 바로 비교해 보세요.</p>
+        </div>
+      </div>
+
+      <!-- Beginner Quick Guide -->
+      <div class="beginner-guide">
+        <div class="beginner-guide-head">
+          <h3>초행자 필수! 후쿠오카·유후인 대중교통 4가지 핵심</h3>
+          <span>공항에서 시내까지 단 15분! 초행자 난이도 최하</span>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <strong>1. 공항 ↔ 하카타역 초간단</strong>
+            국제선 1층 나오면 바로 <b>하카타역 직행버스</b>(15분, 310엔)가 있습니다.<br />
+            또는 무료 셔틀(10분)로 국내선 이동 후 지하철 2정거장(5분, 260엔)이면 하카타역 도착!
+          </div>
+          <div class="guide-card">
+            <strong>2. 교통카드 (SUGOCA / 스이카)</strong>
+            아이폰 애플페이(스이카·이코카) 또는 지하철역에서 산 교통카드 1장으로<br />
+            지하철·시내버스·다자이후 버스까지 전부 태그 탑승 가능합니다.
+          </div>
+          <div class="guide-card">
+            <strong>3. 유후인 이동은 사전예약 필수</strong>
+            인기 열차 <b>유후인노모리</b>(출발 1달 전 오픈) 또는 <b>고속버스 유후인호</b>(하이웨이버스 예약)는<br />
+            연말 성수기라 미리 예매해야 원하는 시간대에 탈 수 있습니다.
+          </div>
+          <div class="guide-card">
+            <strong>4. 산큐패스(북부큐슈 3일권)</strong>
+            유후인·벳푸·다자이후·시내버스를 모두 버스로 이동할 계획이라면<br />
+            <b>산큐패스 북부규슈 3일권(약 9,000엔)</b> 구매 시 개별 결제보다 훨씬 저렴합니다!
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="day-tabs" role="tablist" aria-label="일자 필터">
+          <button class="day-tab active" data-day="all">전체 4일</button>
+          <button class="day-tab" data-day="1">Day 1 · 12/29(화)</button>
+          <button class="day-tab" data-day="2">Day 2 · 12/30(수)</button>
+          <button class="day-tab" data-day="3">Day 3 · 12/31(목)</button>
+          <button class="day-tab" data-day="4">Day 4 · 01/01(금)</button>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="이동수단 기준 선택">
+          <button class="mode-btn" data-mode="car">🚗 렌터카 기준</button>
+          <button class="mode-btn active" data-mode="transit">🚆 대중교통 기준</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="timetable-wrap" id="timetable-container"></div>
+
+        <aside class="map-panel" aria-label="후쿠오카 유후인 여행 지도">
+          <div class="map-toolbar">
+            <div class="map-legend">
+              <span class="legend-item"><span class="day-dot" style="background:var(--day1)"></span>1일차 후쿠오카·다자이후</span>
+              <span class="legend-item"><span class="day-dot" style="background:var(--day2)"></span>2일차 유후인</span>
+              <span class="legend-item"><span class="day-dot" style="background:var(--day3)"></span>3일차 벳푸·복귀</span>
+              <span class="legend-item"><span class="day-dot" style="background:var(--day4)"></span>4일차 신정·귀국</span>
+            </div>
+            <div class="map-actions">
+              <a class="gmap-btn" id="gmap-route-link" href="#" target="_blank" rel="noopener">구글 지도 길찾기 ↗</a>
+              <button class="map-reset-btn" id="gmap-key-toggle">구글 지도 전환</button>
+              <button class="map-reset-btn" id="reset-map-btn">전체 동선</button>
+            </div>
+          </div>
+          <div class="gmap-key-bar" id="gmap-key-bar">
+            <span>Google Maps JS API 키:</span>
+            <input type="text" id="gmap-key-input" placeholder="AIza... 키 입력 후 적용 (브라우저에 저장)" />
+            <button class="gmap-btn" id="gmap-key-apply">적용</button>
+            <button class="map-reset-btn" id="gmap-key-clear" style="display:none;">기본지도로</button>
+          </div>
+          <div id="trip-map"></div>
+          <div id="google-map"></div>
+          <div class="map-footer-tip">
+            마커 번호는 각 일차별 방문 순서입니다.<br />
+            지도의 마커나 타임테이블 항목을 클릭하면 상세 정보가 표시됩니다.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Year-End Hours & Onsen -->
+  <section class="section" id="holiday-onsen" style="background: var(--bg-surface); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>연말연시(12/29~1/1) 영업 가이드 &amp; 온천 안내</h2>
+          <p>다자이후는 12/31~1/3 대규모 차량 통제, 유후인 상점가는 12/31 오후~1/1 휴무가 많습니다.<br />날짜 순서를 정확히 배치해 연말연시 불편함을 0으로 줄였습니다.</p>
+        </div>
+      </div>
+
+      <div class="dual-grid">
+        <div class="panel">
+          <h3>주요 명소 연말연시 운영 현황</h3>
+          <p class="panel-sub">실제 규슈 연말연시 교통 통제와 영업 기준으로 최적 방문일을 표시했습니다.</p>
+          <div class="table-scroll">
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>시설 / 명소</th>
+                <th class="center">12/29(화)</th>
+                <th class="center">12/30(수)</th>
+                <th class="center">12/31(목)</th>
+                <th class="center">01/01(금)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>다자이후 텐만구</strong></td>
+                <td class="center"><span class="st-open">여유 · 추천</span></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-special">차량통제</span></td>
+                <td class="center"><span class="st-special">초혼잡·통제</span></td>
+              </tr>
+              <tr>
+                <td><strong>유후인 유노츠보 상점가</strong></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-open">정상 · 추천</span></td>
+                <td class="center"><span class="st-special">오후 조기마감</span></td>
+                <td class="center"><span class="st-closed">절반이상 휴무</span></td>
+              </tr>
+              <tr>
+                <td><strong>유후인 온천 료칸</strong></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-open">1박 · 추천</span></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-open">정상</span></td>
+              </tr>
+              <tr>
+                <td><strong>벳푸 지옥온천 · 효탄온천</strong></td>
+                <td class="center"><span class="st-open">연중무휴</span></td>
+                <td class="center"><span class="st-open">연중무휴</span></td>
+                <td class="center"><span class="st-open">정상 · 추천</span></td>
+                <td class="center"><span class="st-open">연중무휴</span></td>
+              </tr>
+              <tr>
+                <td><strong>라라포트 후쿠오카 · 캐널시티</strong></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-special">단축영업</span></td>
+                <td class="center"><span class="st-open">신정영업 · 추천</span></td>
+              </tr>
+              <tr>
+                <td><strong>구시다 신사 (하카타)</strong></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-open">정상</span></td>
+                <td class="center"><span class="st-special">제야행사</span></td>
+                <td class="center"><span class="st-open">하츠모데 · 추천</span></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>추천 온천 스팟 (유후인 + 벳푸)</h3>
+          <p class="panel-sub">일본 여성 인기 1위 온천마을 유후인과 용출량 1위 벳푸를 함께 누립니다.</p>
+          <div class="onsen-list">
+            <div class="onsen-item featured">
+              <div class="onsen-item-top">
+                <h4>유후인 프라이빗 노천탕 료칸 (1박)</h4>
+                <span class="badge onsen">Day 2 메인 추천</span>
+              </div>
+              <div class="onsen-meta">무소엔 / 바이엔 / 유후인 호테이야 / 료소 마키바노이에 등</div>
+              <p class="onsen-desc">
+                유후다케 산을 바라보는 노천탕과 객실 전용 온천(가조쿠부로)이 매력입니다.<br />
+                조·석식 가이세키 포함 플랜으로 예약하면 겨울 온천 여행의 정점을 느낄 수 있습니다.
+              </p>
+            </div>
+
+            <div class="onsen-item">
+              <div class="onsen-item-top">
+                <h4>벳푸 효탄 온천 (ひょうたん温泉)</h4>
+                <span class="badge spot">Day 3 당일치기</span>
+              </div>
+              <div class="onsen-meta">연중무휴 09:00~익일 01:00 / 입욕료 약 940엔</div>
+              <p class="onsen-desc">
+                미슐랭 그린가이드 3스타를 받은 벳푸 대표 당일치기 온천입니다.<br />
+                모래찜질, 폭포탕, 대나무 증기탕까지 한 번에 체험할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="onsen-item">
+              <div class="onsen-item-top">
+                <h4>후쿠오카 시내 · 나미하노유 (波葉の湯)</h4>
+                <span class="badge move">시내 대안</span>
+              </div>
+              <div class="onsen-meta">하카타 부두 인근 (하카타역 버스 15분) / 연중무휴</div>
+              <p class="onsen-desc">
+                시내로 돌아온 뒤 가볍게 한 번 더 온천을 즐기고 싶을 때 들르기 좋은 천연온천입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Spots Directory -->
+  <section class="section" id="spots">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>주요 관광지 · 온천 · 미식 도감</h2>
+          <p>지역이나 테마별로 모아보고, ‘지도에서 보기’를 눌러 위치를 바로 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="관광지 카테고리 필터">
+        <button class="filter-btn active" data-cat="all">전체 보기</button>
+        <button class="filter-btn" data-cat="fukuoka">후쿠오카 · 다자이후</button>
+        <button class="filter-btn" data-cat="yufuin">유후인</button>
+        <button class="filter-btn" data-cat="beppu">벳푸 · 온천</button>
+        <button class="filter-btn" data-cat="food">대표 미식</button>
+      </div>
+
+      <div class="spots-grid" id="spots-container"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Cost Comparison -->
+  <section class="section" id="compare" style="background: var(--bg-surface); border-top: 1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>자차(렌터카) vs 대중교통 비용 · 편의성 비교</h2>
+          <p>유후인·벳푸까지 이동 시 렌터카와 대중교통(산큐패스 / 고속버스) 비용을 실시간으로 비교합니다.</p>
+        </div>
+      </div>
+
+      <div class="calc-controls">
+        <div class="control-group">
+          <label>여행 인원</label>
+          <div class="segmented" id="pax-selector">
+            <button class="seg-btn" data-pax="1">1인</button>
+            <button class="seg-btn active" data-pax="2">2인</button>
+            <button class="seg-btn" data-pax="3">3인</button>
+            <button class="seg-btn" data-pax="4">4인</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>렌터카 차종 (완전면책·NOC 포함)</label>
+          <div class="segmented" id="car-selector">
+            <button class="seg-btn" data-car="kei">경차</button>
+            <button class="seg-btn active" data-car="compact">소형차</button>
+            <button class="seg-btn" data-car="suv">SUV/중형</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>적용 환율 (100엔 기준)</label>
+          <div class="range-wrap">
+            <input type="range" id="fx-rate" min="850" max="1050" step="10" value="930" />
+            <span class="range-val" id="fx-label">930원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card car" id="car-card">
+          <div class="compare-top">
+            <div class="compare-title">
+              <h3>🚗 자차 (후쿠오카공항 렌터카)</h3>
+              <p>공항 픽업·반납 · 약 320km 주행 기준</p>
+            </div>
+            <span class="winner-tag" id="car-winner-tag" style="display:none;">가성비 우세</span>
+          </div>
+
+          <div class="price-headline">
+            <span class="price-krw" id="car-total-krw">0원</span>
+            <span class="price-sub" id="car-total-sub">총 0엔 · 1인당 0원</span>
+          </div>
+
+          <ul class="cost-rows" id="car-breakdown"></ul>
+
+          <div class="pros-cons">
+            <p><strong>장점</strong><br />
+            유후인↔벳푸 구간(유후다케 산악도로 야마나미 하이웨이) 드라이브 풍경이 압도적입니다.<br />
+            외곽 프라이빗 료칸이나 벳푸 지옥온천 이동 시 버스 배차 시간을 기다릴 필요가 없습니다.</p>
+            <p><strong>주의</strong><br />
+            유후인 고지대는 겨울에 간헐적 눈·서리가 내릴 수 있어 스노우타이어 옵션을 확인하세요.<br />
+            후쿠오카 시내(하카타·텐진)는 주차비가 비싸므로 Day 2~3만 1박 2일 단기 렌트하는 것도 꿀팁입니다!</p>
+          </div>
+        </div>
+
+        <div class="compare-card transit" id="transit-card">
+          <div class="compare-top">
+            <div class="compare-title">
+              <h3>🚆 대중교통 (고속버스 · JR · 지하철)</h3>
+              <p>산큐패스(북부규슈 3일권) 활용 기준</p>
+            </div>
+            <span class="winner-tag" id="transit-winner-tag" style="display:none;">가성비 우세</span>
+          </div>
+
+          <div class="price-headline">
+            <span class="price-krw" id="transit-total-krw">0원</span>
+            <span class="price-sub" id="transit-total-sub">총 0엔 · 1인당 0원</span>
+          </div>
+
+          <ul class="cost-rows" id="transit-breakdown"></ul>
+
+          <div class="pros-cons">
+            <p><strong>장점</strong><br />
+            후쿠오카는 공항·시내·유후인·벳푸 버스망이 워낙 잘 되어 있어 초행자도 전혀 어렵지 않습니다.<br />
+            1~2인 여행 시 비용이 훨씬 저렴하며, 나카스 야타이와 모츠나베에서 음주를 자유롭게 즐길 수 있습니다.</p>
+            <p><strong>주의</strong><br />
+            유후인노모리 열차나 고속버스 유후인호는 연말 성수기라 최소 3~4주 전 사전 좌석 예약을 권장합니다.<br />
+            산큐패스 대신 JR 특급(유후인노모리+소닉)을 타면 1인당 약 3,500엔 추가됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-box">
+        <div class="bar-row">
+          <strong>🚗 렌터카</strong>
+          <div class="bar-track"><div class="bar-fill car" id="bar-car" style="width:60%"></div></div>
+          <span id="bar-car-label" style="text-align:right; font-weight:700;"></span>
+        </div>
+        <div class="bar-row">
+          <strong>🚆 대중교통</strong>
+          <div class="bar-track"><div class="bar-fill transit" id="bar-transit" style="width:40%"></div></div>
+          <span id="bar-transit-label" style="text-align:right; font-weight:700;"></span>
+        </div>
+        <p class="verdict-text" id="verdict-text"></p>
+      </div>
+
+      <div class="total-budget">
+        <div>
+          <h4>3박 4일 전체 예상 경비 (1인 기준 참고치)</h4>
+          <p>연말 항공권(약 32~42만) + 하카타 2박·유후인 료칸 1박(1인 35~48만) + 식비·입장료(약 28만) + 선택 교통비</p>
+        </div>
+        <div class="total-numbers">
+          <div class="total-num-block">
+            <span>렌터카 선택 시 (1인)</span>
+            <strong id="grand-car">약 125만 원</strong>
+          </div>
+          <div class="total-num-block">
+            <span>대중교통 선택 시 (1인)</span>
+            <strong id="grand-transit">약 112만 원</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      ※ 항공편(에어로케이 RF332 / 티웨이 TW226), 교통 요금, 연말연시 영업시간은 2026~2027 동계 시즌 기준 예상 정보입니다.<br />
+      출발 전 항공사 및 각 시설 공식 홈페이지에서 최종 일정을 재확인하시기 바랍니다.
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const DAY_META = {
+      1: { title: 'Day 1 · 12/29(화) 후쿠오카 도착 · 다자이후 · 나카스', sub: '12/31~1/3 차량 통제 전 다자이후 방문 + 모츠나베·야타이', color: '#1a6672' },
+      2: { title: 'Day 2 · 12/30(수) 유후인 유노츠보 거리 & 온천 료칸 1박', sub: '상점가 정상 영업일 방문 + 긴린코 호수 + 프라이빗 노천탕', color: '#2c7a5b' },
+      3: { title: 'Day 3 · 12/31(목) 벳푸 지옥온천 순례 & 하카타 복귀', sub: '연중무휴 벳푸 지옥온천·효탄온천 + 오미소카 연말 분위기', color: '#c23b2b' },
+      4: { title: 'Day 4 · 01/01(금) 구시다 신사 하츠모데 · 라라포트 & 귀국', sub: '신정 정상 영업하는 라라포트·하카타역 쇼핑 후 청주 귀국', color: '#b96f20' }
+    };
+
+    const ITINERARY = [
+      // DAY 1
+      {
+        id: 'd1-1', day: 1, order: 1,
+        time: '08:15', duration: '도착·이동 40분',
+        title: '후쿠오카 공항 (FUK) 도착 → 하카타역 짐 보관',
+        badge: { text: '항공', cls: 'move' },
+        desc: '청주공항 06:35 출발(RF332) → 08:15 후쿠오카 도착.<br />공항이 시내 바로 옆이라 입국 후 30분이면 하카타역에 닿습니다.',
+        car: '① 국제선 도착 로비 나와 렌터카 셔틀 승강장으로 이동 (5분)<br />② 영업소 차량 픽업 후 하카타역 호텔 짐 보관 (15분 · 시내 주차 1박 1,500엔)',
+        transit: '① <b>(가장 편함)</b> 국제선 1층 <b>2번 버스 승강장</b>에서 하카타역 직행버스 탑승 (15분, 310엔, 교통카드 가능)<br />② <b>(지하철)</b> 1번 승강장 무료 셔틀(10분) → 국내선 이동 → 공항선 지하철 2정거장(5분, 260엔)<br />③ 하카타역 인근 호텔 프런트에 캐리어 맡기고 바로 출발!',
+        lat: 33.5859, lng: 130.4507
+      },
+      {
+        id: 'd1-2', day: 1, order: 2,
+        time: '10:30', duration: '2시간 30분',
+        title: '다자이후 텐만구 & 스타벅스 컨셉스토어',
+        badge: { text: '12/29 추천', cls: 'alert' },
+        desc: '12/31~1/3은 대규모 차량 통제와 인파가 몰리므로 도착 당일 방문이 핵심입니다.<br />신사 참배 후 갓 구운 매화떡(우메가에모치)과 이치란 라멘(합격 그릇) 점심!',
+        car: '하카타 출발 → 후쿠오카 도시고속도로 경유 약 35분 (통행료 630엔 · 신사 인근 주차장 500엔)',
+        transit: '① 하카타역 바로 옆 <b>하카타 버스터미널 1층 11번 승강장</b>으로 이동<br />② <b>다자이후 라이너 ‘타비토’ 직행버스</b> 탑승 (약 40분, 700엔 · 교통카드/산큐패스 가능)<br />③ 종점 다자이후역 하차 → 오른쪽 상점가 따라 도보 5분이면 바로 텐만구 도착!',
+        lat: 33.5215, lng: 130.5349
+      },
+      {
+        id: 'd1-3', day: 1, order: 3,
+        time: '14:30', duration: '3시간',
+        title: '텐진 지하상가 & 캐널시티 하카타 쇼핑',
+        badge: { text: '쇼핑', cls: 'spot' },
+        desc: '유럽풍 아케이드 텐진 지하상가와 파르코·돈키호테 쇼핑.<br />캐널시티 하카타 분수쇼를 구경하며 시내 분위기를 만끽합니다.',
+        car: '다자이후 → 하카타 호텔 복귀 주차 후 도보·지하철 이동 추천',
+        transit: '① 다자이후역에서 <b>니시테츠 전철</b> 탑승 → 후쓰카이치역 환승 → <b>니시테츠 후쿠오카(텐진)역</b> 하차 (30분, 420엔)<br />② 텐진 구경 후 지하철 나나쿠마선 <b>구시다진자마에역</b> 하차하면 바로 캐널시티 도착 (210엔)',
+        lat: 33.5898, lng: 130.4108
+      },
+      {
+        id: 'd1-4', day: 1, order: 4,
+        time: '18:30', duration: '2시간',
+        title: '하카타 모츠나베 저녁 & 나카스 야타이(포장마차) 야경',
+        badge: { text: '미식·야경', cls: 'food' },
+        desc: '후쿠오카 대표 별미 곱창전골(모츠나베 · 오오야마/라쿠텐치 등) 저녁 식사.<br />식후 강변 불빛이 반짝이는 나카스 포장마차 거리를 산책합니다.',
+        car: '도보 이동 (음주 시 운전 절대 금지 · 저녁엔 차량 미사용)',
+        transit: '① 캐널시티에서 강 따라 북쪽으로 <b>도보 5분</b> 걸으면 바로 나카스 야타이 거리<br />② 산책 후 지하철 공항선(나카스카와바타역 → 하카타역 3분) 또는 도보 15분으로 호텔 귀가',
+        lat: 33.5917, lng: 130.4071
+      },
+
+      // DAY 2
+      {
+        id: 'd2-1', day: 2, order: 1,
+        time: '09:20', duration: '이동 2h 15m',
+        title: '하카타 출발 → 유후인역 도착',
+        badge: { text: '이동', cls: 'move' },
+        desc: '12/30은 유후인 상점가가 정상 영업하는 최적의 날입니다.<br />유후인역 도착 후 료칸 송영차량 또는 역 앞 유료 짐 배송 서비스(치키)를 이용하면 두 손이 가볍습니다.',
+        car: '하카타 출발 → 규슈·오이타 자동차도(유후인IC) 약 1시간 45분 (통행료 약 3,550엔 · 유노츠보 인근 주차 500엔)',
+        transit: '① <b>(고속버스 추천)</b> 하카타 버스터미널 <b>3층 34번 승강장</b>에서 <b>유후인호</b> 탑승 (2시간 15분, 3,250엔 · 산큐패스 무료, 사전예약 필수)<br />② <b>(기차)</b> JR 하카타역에서 <b>특급 유후인노모리</b> 탑승 (2시간 15분, 약 5,190엔 · 1달 전 예매 필수)',
+        lat: 33.2624, lng: 131.3550
+      },
+      {
+        id: 'd2-2', day: 2, order: 2,
+        time: '11:45', duration: '3시간 15분',
+        title: '유노츠보 거리 · 플로랄 빌리지 · 긴린코 호수',
+        badge: { text: '12/30 정상', cls: 'spot' },
+        desc: '유후인역 앞 메인 거리를 따라 금상 고로케, 미르히 치즈케이크, 유후마부시(분고규 덮밥) 점심.<br />거리 끝 물안개가 피어오르는 긴린코 호수까지 산책합니다.',
+        car: '유후인역~긴린코 호수 구간은 차가 막히므로 주차 후 도보 산책(편도 20분) 필수',
+        transit: '① 유후인역 정면으로 쭉 직진하면 바로 <b>유노츠보 거리</b> 시작!<br />② 동화 마을 <b>유후인 플로랄 빌리지</b> 구경 → 끝까지 걸으면 <b>긴린코 호수</b> 도착 (편도 도보 20분)',
+        lat: 33.2665, lng: 131.3694
+      },
+      {
+        id: 'd2-3', day: 2, order: 3,
+        time: '15:30', duration: '1박 료칸',
+        title: '유후인 온천 료칸 체크인 & 가이세키 석식',
+        badge: { text: '온천 1박', cls: 'onsen' },
+        desc: '유후다케 산을 바라보는 노천탕과 프라이빗 가족탕에서 힐링!<br />저녁에는 정성스러운 료칸 가이세키 요리로 하루를 마무리합니다.',
+        car: '료칸 전용 무료 주차장 이용 및 휴식',
+        transit: '① 외곽 료칸은 예약 시 신청한 <b>무료 송영차량</b>을 유후인역 앞에서 탑승 (5~10분)<br />② 도보권 료칸(긴린코·유후인역 인근)은 산책 후 바로 체크인',
+        lat: 33.2580, lng: 131.3645
+      },
+
+      // DAY 3
+      {
+        id: 'd3-1', day: 3, order: 1,
+        time: '10:30', duration: '2시간 30분',
+        title: '벳푸 지옥온천 순례 (바다지옥 · 가마도지옥)',
+        badge: { text: '연중무휴', cls: 'spot' },
+        desc: '12/31에도 연중무휴 정상 영업!<br />코발트빛 ‘바다지옥(우미지고쿠)’과 6가지 온천 색을 보는 ‘가마도지옥’에서 온천 증기 계란과 라무네 사이다를 체험합니다.',
+        car: '유후인 출발 → 야마나미 하이웨이(유후다케 절경 드라이브) 약 35분 (무료 대형 주차장 완비)',
+        transit: '① 유후인역 앞 버스센터 <b>2번 승강장</b>에서 <b>카메노이 36번 버스(벳푸 행)</b> 탑승 (산큐패스 무료, 현금 1,100엔)<br />② 약 50분 이동 후 <b>‘우미지고쿠마에(海地獄前)’</b> 정류장 하차 (캐리어는 매표소·코인락커 보관)<br />③ 바다지옥 → 도보 5분 가마도지옥 관람 (각 450엔)',
+        lat: 33.3156, lng: 131.4692
+      },
+      {
+        id: 'd3-2', day: 3, order: 2,
+        time: '13:30', duration: '2시간',
+        title: '벳푸 효탄 온천 (모래찜질·폭포탕) & 지옥찜 점심',
+        badge: { text: '온천', cls: 'onsen' },
+        desc: '미슐랭 3스타 당일치기 온천에서 온천 증기로 찐 야채·고기 ‘지옥찜’ 점심 후,<br />모래찜질과 폭포탕으로 온몸의 피로를 녹입니다.',
+        car: '가마도지옥에서 차로 3분 (무료 주차)',
+        transit: '① 가마도지옥에서 걸어서 <b>도보 8분</b>(또는 버스 1정거장)이면 효탄 온천 도착<br />② 온천 후 정문 앞 <b>‘칸나와(鉄輪)’ 버스정류장</b>에서 하카타행 고속버스를 바로 탈 수 있어 동선이 완벽합니다!',
+        lat: 33.3142, lng: 131.4744
+      },
+      {
+        id: 'd3-3', day: 3, order: 3,
+        time: '16:00', duration: '복귀 2h 20m',
+        title: '하카타역 복귀 & 오미소카(12/31) 연말 저녁',
+        badge: { text: '연말체험', cls: 'alert' },
+        desc: '후쿠오카 시내 복귀 후 하카타 돈코츠 라멘 또는 토시코시 소바 저녁.<br />자정 무렵 구시다 신사에서 일본 연말 제야의 종과 새해맞이 분위기를 구경할 수 있습니다.',
+        car: '벳푸IC → 오이타·규슈 자동차도 → 하카타 시내 복귀 약 1시간 50분 (통행료 약 3,900엔)',
+        transit: '① 효탄 온천 인근 <b>칸나와구치(鉄輪口) 정류장</b>에서 <b>고속버스 ‘토요노쿠니호(후쿠오카 행)’</b> 탑승 (사전예약 · 산큐패스 무료, 현금 3,250엔)<br />② 약 2시간 15분 만에 <b>하카타 버스터미널</b> 직행 복귀!<br />③ 하카타역 지하·데잇토스 라멘거리(신신라멘 등)에서 저녁 식사',
+        lat: 33.5902, lng: 130.4207
+      },
+
+      // DAY 4
+      {
+        id: 'd4-1', day: 4, order: 1,
+        time: '09:30', duration: '90분',
+        title: '구시다 신사 신정 참배(하츠모데) & 오호리 공원',
+        badge: { text: '1/1 하츠모데', cls: 'alert' },
+        desc: '하카타의 수호신 구시다 신사에서 활기찬 1월 1일 새해 첫 참배 체험!<br />이어서 호수 산책로가 아름다운 오호리 공원에서 새해 첫 커피 한 잔.',
+        car: '호텔 체크아웃 후 트렁크에 짐 싣고 이동 (오호리 공원 주차장 1시간 220엔)',
+        transit: '① 호텔 체크아웃 후 <b>하카타역 코인락커</b>(또는 호텔 프런트)에 캐리어 보관<br />② 지하철 나나쿠마선 1정거장 <b>구시다진자마에역</b> 하차 도보 2분 (210엔)<br />③ 이어 지하철 공항선 <b>오호리코엔(大濠公園)역</b> 이동 (260엔) → 호수 산책',
+        lat: 33.5929, lng: 130.4105
+      },
+      {
+        id: 'd4-2', day: 4, order: 2,
+        time: '12:00', duration: '3시간',
+        title: '라라포트 후쿠오카 (실물 뉴건담) 쇼핑 & 점심',
+        badge: { text: '1/1 정상영업', cls: 'food' },
+        desc: '1월 1일 신정에도 정상 영업하는 대형 쇼핑몰!<br />압도적인 실물 크기 뉴건담 포토존, 푸드코트 점심, 후쿠부쿠로(신년 복주머니) 세일 쇼핑.',
+        car: '오호리 공원 → 라라포트 후쿠오카 약 25분 (주차 무료 시간 제공 · 공항까지 차로 15분 거리라 동선 최고!)',
+        transit: '① 하카타 버스터미널 <b>1층 13번 승강장</b>에서 <b>라라포트 직행버스</b> 탑승 (20분, 260엔)<br />② 또는 JR 하카타역에서 가고시마본선 1정거장 <b>타케시타(竹下)역</b> 하차 도보 9분 (180엔)<br />③ 쇼핑 후 하카타역으로 돌아와 캐리어 회수 & 마잉구 기념품(명란젓·토오리몬) 구매',
+        lat: 33.5653, lng: 130.4398
+      },
+      {
+        id: 'd4-3', day: 4, order: 3,
+        time: '18:00', duration: '귀국 1h 20m',
+        title: '후쿠오카 공항 (FUK) 출발 → 청주 (CJJ) 19:20 도착',
+        badge: { text: '귀국', cls: 'move' },
+        desc: '15:50까지 국제선 도착 및 출국 수속.<br />면세점 쇼핑 후 티웨이 TW226편으로 청주공항 복귀합니다.',
+        car: '① 15:10 공항 인근 주유소 만탄 주유(영수증 보관) → 렌터카 반납<br />② 무료 셔틀(5분)로 국제선 터미널 이동 후 출국 수속',
+        transit: '① 하카타역에서 캐리어 회수 → <b>하카타 버스터미널 1층 11번 승강장</b>(또는 치쿠시구치)에서 <b>국제선 직행버스</b> 탑승 (15분, 310엔)<br />② <b>15:40경 도착</b>해 여유 있게 출국 수속 및 면세점 쇼핑 → 18:00 출발!',
+        lat: 33.5859, lng: 130.4507
+      }
+    ];
+
+    const SPOTS = [
+      { name: '다자이후 텐만구 & 스타벅스', area: '다자이후', cat: 'fukuoka', desc: '학문의 신을 모시는 천년 신사와 우메가에모치.<br />12/31~1/3 차량 통제가 심해 12/29 방문이 정답입니다.', fee: '무료', lat: 33.5215, lng: 130.5349, itemId: 'd1-2' },
+      { name: '캐널시티 · 나카스 야타이 거리', area: '후쿠오카 시내', cat: 'fukuoka', desc: '후쿠오카 밤의 상징인 강변 포장마차 거리.<br />모츠나베·야키토리와 함께 활기찬 저녁을 즐깁니다.', fee: '무료', lat: 33.5917, lng: 130.4071, itemId: 'd1-4' },
+      { name: '유후인 유노츠보 거리 & 긴린코', area: '오이타 · 유후인', cat: 'yufuin', desc: '아기자기한 디저트 상점가와 물안개 피는 호수.<br />12/31 오후~1/1 휴무가 많아 12/30 방문을 추천합니다.', fee: '무료', lat: 33.2665, lng: 131.3694, itemId: 'd2-2' },
+      { name: '유후인 온천 료칸 (노천탕)', area: '오이타 · 유후인', cat: 'yufuin', desc: '유후다케 산을 바라보는 프라이빗 노천탕.<br />겨울 밤 따뜻한 온천수와 가이세키 요리로 힐링합니다.', fee: '1박 2식 별도', lat: 33.2580, lng: 131.3645, itemId: 'd2-3' },
+      { name: '벳푸 지옥온천 & 효탄 온천', area: '오이타 · 벳푸', cat: 'beppu', desc: '연중무휴! 코발트빛 바다지옥과 미슐랭 3스타 효탄 온천.<br />모래찜질과 온천 증기 ‘지옥찜’ 요리가 별미입니다.', fee: '지옥 각 450엔 / 효탄 940엔', lat: 33.3156, lng: 131.4692, itemId: 'd3-1' },
+      { name: '구시다 신사 & 라라포트 건담', area: '후쿠오카 시내', cat: 'fukuoka', desc: '1월 1일 신정 첫 참배와 정상 영업하는 대형 쇼핑몰.<br />실물 크기 뉴건담과 신년 세일 쇼핑까지 한 번에!', fee: '무료', lat: 33.5653, lng: 130.4398, itemId: 'd4-2' },
+      { name: '하카타 모츠나베 & 돈코츠 라멘', area: '하카타 · 텐진', cat: 'food', desc: '고소한 소곱창 전골 모츠나베와 진한 하카타 라멘.<br />명란젓(멘타이코) 덮밥까지 후쿠오카 3대 필수 미식.', fee: '1인 1,000~3,000엔', lat: 33.5902, lng: 130.4207, itemId: 'd3-3' },
+      { name: '유후마부시(분고규) & 금상 고로케', area: '유후인', cat: 'food', desc: '숯불 향 가득한 분고규 소고기 솥밥(유후마부시).<br />길거리 간식으로 금상 고로케와 치즈케이크를 즐깁니다.', fee: '1인 2,500~3,500엔', lat: 33.2624, lng: 131.3550, itemId: 'd2-2' }
+    ];
+
+    // =========================================================
+    // MAP INITIALIZATION (OSM 기본 + Google Maps 전환 + 일차 연결선)
+    // =========================================================
+    const map = L.map('trip-map', { scrollWheelZoom: false }).setView([33.42, 130.95], 9);
+
+    const tileOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 });
+    const tileEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
+    const tileGsi = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', { attribution: '&copy; 일본 국토지리원 (GSI)', maxZoom: 18 });
+
+    tileOsm.addTo(map);
+    L.control.layers({ '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri, '일본 상세 지도 (GSI)': tileGsi }, null, { position: 'topright' }).addTo(map);
+
+    const markerLayer = L.layerGroup().addTo(map);
+    const routeLayer = L.layerGroup().addTo(map);
+    const markerById = {};
+
+    let useGoogleMap = false, gMap = null, gMarkers = [], gPolylines = [], gInfoWindow = null;
+    const gMarkerById = {};
+
+    let currentDay = 'all';
+    let currentMode = 'transit';
+    let selectedItemId = null;
+
+    function getGoogleSpotUrl(item) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.lat + ',' + item.lng)}`;
+    }
+
+    function updateGoogleRouteLink() {
+      const linkEl = document.getElementById('gmap-route-link');
+      const items = currentDay === 'all' ? ITINERARY.filter(it => it.day === 2) : ITINERARY.filter(it => String(it.day) === String(currentDay));
+      if (items.length >= 2) {
+        const origin = `${items[0].lat},${items[0].lng}`;
+        const dest = `${items[items.length - 1].lat},${items[items.length - 1].lng}`;
+        const waypoints = items.slice(1, -1).map(i => `${i.lat},${i.lng}`).join('|');
+        const mode = currentMode === 'car' ? 'driving' : 'transit';
+        let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=${mode}`;
+        if (waypoints) url += `&waypoints=${encodeURIComponent(waypoints)}`;
+        linkEl.href = url;
+        linkEl.textContent = currentDay === 'all' ? '구글 지도 길찾기 ↗' : `Day ${currentDay} 구글 길찾기 ↗`;
+      }
+    }
+
+    function createPinIcon(day, order) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="custom-pin" style="background:${DAY_META[day].color}">${order}</div>`,
+        iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14]
+      });
+    }
+
+    function buildPopupHtml(item) {
+      const transitInfo = currentMode === 'car' ? item.car : item.transit;
+      return `
+        <div style="font-family:'NanumSquare',sans-serif; max-width:240px;">
+          <div style="font-size:11px; font-weight:700; color:${DAY_META[item.day].color}; margin-bottom:2px;">Day ${item.day} · ${item.time}</div>
+          <div style="font-size:13px; font-weight:800; color:#102433; margin-bottom:5px;">${item.title}</div>
+          <div style="font-size:12px; color:#4e6272; line-height:1.5; margin-bottom:7px;">${transitInfo}</div>
+          <a href="${getGoogleSpotUrl(item)}" target="_blank" rel="noopener" style="font-size:11px; font-weight:700; color:#1558b0; text-decoration:none;">구글 지도에서 위치 보기 ↗</a>
+        </div>
+      `;
+    }
+
+    function renderGoogleMap(filtered) {
+      if (!gMap || !window.google) return;
+      gMarkers.forEach(m => m.setMap(null));
+      gPolylines.forEach(p => p.setMap(null));
+      gMarkers = []; gPolylines = [];
+      Object.keys(gMarkerById).forEach(k => delete gMarkerById[k]);
+
+      const bounds = new google.maps.LatLngBounds();
+      const byDay = {};
+      filtered.forEach(item => {
+        const pos = { lat: item.lat, lng: item.lng };
+        bounds.extend(pos);
+        if (!byDay[item.day]) byDay[item.day] = [];
+        byDay[item.day].push(pos);
+        const marker = new google.maps.Marker({
+          position: pos, map: gMap,
+          label: { text: String(item.order), color: '#ffffff', fontWeight: '700', fontSize: '12px' },
+          icon: { path: google.maps.SymbolPath.CIRCLE, scale: 13, fillColor: DAY_META[item.day].color, fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2 }
+        });
+        marker.addListener('click', () => { gInfoWindow.setContent(buildPopupHtml(item)); gInfoWindow.open(gMap, marker); highlightItem(item.id, false); });
+        gMarkers.push(marker); gMarkerById[item.id] = marker;
+      });
+
+      Object.entries(byDay).forEach(([day, path]) => {
+        if (path.length > 1) gPolylines.push(new google.maps.Polyline({ path, geodesic: true, strokeColor: DAY_META[day].color, strokeOpacity: 0.82, strokeWeight: 3.5, map: gMap }));
+      });
+      if (currentDay === 'all') {
+        for (let d = 1; d <= 3; d++) {
+          if (byDay[d]?.length && byDay[d + 1]?.length) {
+            gPolylines.push(new google.maps.Polyline({
+              path: [byDay[d][byDay[d].length - 1], byDay[d + 1][0]], geodesic: true,
+              strokeColor: DAY_META[d + 1].color, strokeOpacity: 0,
+              icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.65, scale: 3 }, offset: '0', repeat: '12px' }], map: gMap
+            }));
+          }
+        }
+      }
+      if (filtered.length > 0) gMap.fitBounds(bounds, 40);
+    }
+
+    function renderMap() {
+      updateGoogleRouteLink();
+      const filtered = currentDay === 'all' ? ITINERARY : ITINERARY.filter(it => String(it.day) === String(currentDay));
+      if (useGoogleMap && gMap) { renderGoogleMap(filtered); return; }
+
+      markerLayer.clearLayers(); routeLayer.clearLayers();
+      Object.keys(markerById).forEach(k => delete markerById[k]);
+
+      const bounds = [], byDay = {};
+      filtered.forEach(item => {
+        if (!byDay[item.day]) byDay[item.day] = [];
+        byDay[item.day].push([item.lat, item.lng]);
+        bounds.push([item.lat, item.lng]);
+        const marker = L.marker([item.lat, item.lng], { icon: createPinIcon(item.day, item.order) }).addTo(markerLayer);
+        marker.bindPopup(buildPopupHtml(item));
+        marker.on('click', () => highlightItem(item.id, false));
+        markerById[item.id] = marker;
+      });
+
+      Object.entries(byDay).forEach(([day, coords]) => {
+        if (coords.length > 1) {
+          L.polyline(coords, { color: DAY_META[day].color, weight: 3.5, opacity: 0.82, dashArray: currentMode === 'transit' ? '8, 6' : null }).addTo(routeLayer);
+        }
+      });
+
+      if (currentDay === 'all') {
+        for (let d = 1; d <= 3; d++) {
+          if (byDay[d]?.length && byDay[d + 1]?.length) {
+            L.polyline([byDay[d][byDay[d].length - 1], byDay[d + 1][0]], { color: DAY_META[d + 1].color, weight: 2.5, opacity: 0.55, dashArray: '4, 7' }).addTo(routeLayer);
+          }
+        }
+      } else {
+        const dayNum = Number(currentDay);
+        if (dayNum > 1) {
+          const prevItems = ITINERARY.filter(it => it.day === dayNum - 1);
+          const currItems = ITINERARY.filter(it => it.day === dayNum);
+          if (prevItems.length && currItems.length) {
+            L.polyline([[prevItems[prevItems.length - 1].lat, prevItems[prevItems.length - 1].lng], [currItems[0].lat, currItems[0].lng]], {
+              color: DAY_META[dayNum].color, weight: 2.5, opacity: 0.45, dashArray: '4, 7'
+            }).addTo(routeLayer);
+          }
+        }
+      }
+
+      if (bounds.length > 0) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+    }
+
+    function loadGoogleMapsApi(apiKey) {
+      if (!apiKey) return;
+      localStorage.setItem('hiroshima_gmaps_key', apiKey);
+      const activate = () => {
+        useGoogleMap = true;
+        document.getElementById('trip-map').style.display = 'none';
+        document.getElementById('google-map').style.display = 'block';
+        document.getElementById('gmap-key-clear').style.display = 'inline-block';
+        document.getElementById('gmap-key-bar').classList.remove('open');
+        if (!gMap) {
+          gMap = new google.maps.Map(document.getElementById('google-map'), { center: { lat: 33.42, lng: 130.95 }, zoom: 9, mapTypeControl: true, streetViewControl: false });
+          gInfoWindow = new google.maps.InfoWindow();
+        }
+        renderMap();
+      };
+      if (window.google && window.google.maps) { activate(); return; }
+      window.__onGoogleMapsReady = activate;
+      const s = document.createElement('script');
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&language=ko&region=JP&callback=__onGoogleMapsReady`;
+      s.async = true;
+      document.head.appendChild(s);
+    }
+
+    document.getElementById('gmap-key-toggle').addEventListener('click', () => {
+      document.getElementById('gmap-key-bar').classList.toggle('open');
+      const saved = localStorage.getItem('hiroshima_gmaps_key');
+      if (saved) document.getElementById('gmap-key-input').value = saved;
+    });
+    document.getElementById('gmap-key-apply').addEventListener('click', () => {
+      const k = document.getElementById('gmap-key-input').value.trim();
+      if (k) loadGoogleMapsApi(k);
+    });
+    document.getElementById('gmap-key-clear').addEventListener('click', () => {
+      useGoogleMap = false; localStorage.removeItem('hiroshima_gmaps_key');
+      document.getElementById('google-map').style.display = 'none';
+      document.getElementById('trip-map').style.display = 'block';
+      document.getElementById('gmap-key-clear').style.display = 'none';
+      map.invalidateSize(); renderMap();
+    });
+
+    // TIMETABLE
+    function renderTimetable() {
+      const container = document.getElementById('timetable-container');
+      const daysToShow = currentDay === 'all' ? [1, 2, 3, 4] : [Number(currentDay)];
+      container.innerHTML = daysToShow.map(day => {
+        const meta = DAY_META[day];
+        const items = ITINERARY.filter(i => i.day === day);
+        return `
+          <div class="day-group">
+            <div class="day-group-header">
+              <div class="day-group-title"><span class="day-dot" style="background:${meta.color}"></span><h3>${meta.title}</h3></div>
+              <span class="day-group-sub">${meta.sub}</span>
+            </div>
+            ${items.map(item => `
+              <div class="timeline-item ${selectedItemId === item.id ? 'selected' : ''}" data-id="${item.id}">
+                <div class="tl-time">${item.time}<span class="tl-duration">${item.duration}</span></div>
+                <div>
+                  <div class="tl-head"><span class="tl-title">${item.title}</span><span class="badge ${item.badge.cls}">${item.badge.text}</span></div>
+                  <p class="tl-desc">${item.desc}</p>
+                  <div class="tl-transit ${currentMode === 'car' ? 'car-mode' : ''}">
+                    <strong style="display:block; margin-bottom:4px;">${currentMode === 'car' ? '🚗 렌터카 이동 안내' : '🚆 대중교통 이동 안내'}</strong>
+                    ${currentMode === 'car' ? item.car : item.transit}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+      container.querySelectorAll('.timeline-item').forEach(el => el.addEventListener('click', () => highlightItem(el.dataset.id, true)));
+    }
+
+    function highlightItem(id, panMap) {
+      selectedItemId = id;
+      document.querySelectorAll('.timeline-item').forEach(el => el.classList.toggle('selected', el.dataset.id === id));
+      if (useGoogleMap && gMap) {
+        const gm = gMarkerById[id], item = ITINERARY.find(i => i.id === id);
+        if (gm && item && panMap) { gMap.panTo(gm.getPosition()); gMap.setZoom(13); gInfoWindow.setContent(buildPopupHtml(item)); gInfoWindow.open(gMap, gm); }
+        return;
+      }
+      const marker = markerById[id];
+      if (marker && panMap) { map.flyTo(marker.getLatLng(), 13, { duration: 0.6 }); marker.openPopup(); }
+    }
+
+    document.querySelectorAll('.day-tab').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); currentDay = btn.dataset.day; selectedItemId = null; renderTimetable(); renderMap();
+    }));
+    document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); currentMode = btn.dataset.mode; renderTimetable(); renderMap();
+    }));
+    document.getElementById('reset-map-btn').addEventListener('click', () => { selectedItemId = null; renderMap(); });
+
+    // SPOTS
+    let currentCat = 'all';
+    function renderSpots() {
+      const grid = document.getElementById('spots-container');
+      const list = currentCat === 'all' ? SPOTS : SPOTS.filter(s => s.cat === currentCat);
+      grid.innerHTML = list.map(s => `
+        <article class="spot-card">
+          <div>
+            <div class="spot-card-top">
+              <div><h4>${s.name}</h4><div class="spot-area">${s.area}</div></div>
+              <span class="badge ${s.cat === 'beppu' ? 'onsen' : s.cat === 'food' ? 'food' : 'spot'}">
+                ${s.cat === 'fukuoka' ? '후쿠오카' : s.cat === 'yufuin' ? '유후인' : s.cat === 'beppu' ? '벳푸·온천' : '미식'}
+              </span>
+            </div>
+            <p class="spot-desc" style="margin-top:10px;">${s.desc}</p>
+          </div>
+          <div class="spot-footer">
+            <span class="spot-fee">${s.fee}</span>
+            <button class="locate-btn" data-item="${s.itemId}">지도에서 보기</button>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.locate-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (currentDay !== 'all') {
+          currentDay = 'all';
+          document.querySelectorAll('.day-tab').forEach(b => b.classList.toggle('active', b.dataset.day === 'all'));
+          renderTimetable(); renderMap();
+        }
+        document.getElementById('schedule-map').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => highlightItem(btn.dataset.item, true), 350);
+      }));
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); currentCat = btn.dataset.cat; renderSpots();
+    }));
+
+    // CALCULATOR
+    const CAR_RATES = {
+      kei:     { label: '경차 (왜건R·데이즈 등)', rental: 30000, fuel: 3200, toll: 7800 },
+      compact: { label: '소형차 (야리스·피트 등)', rental: 39000, fuel: 3800, toll: 8400 },
+      suv:     { label: 'SUV/중형 (코롤라 크로스 등)', rental: 56000, fuel: 4600, toll: 8400 }
+    };
+    let calcPax = 2, calcCar = 'compact', fxRate = 930;
+    const yenToKrw = y => Math.round((y / 100) * fxRate);
+    const fmtKrw = v => v.toLocaleString('ko-KR') + '원';
+    const fmtYen = v => v.toLocaleString('ko-KR') + '엔';
+
+    function updateCalculator() {
+      const carSpec = CAR_RATES[calcCar];
+      const etcFee = 440, parkingFee = 4500;
+      const carTotalYen = carSpec.rental + carSpec.toll + etcFee + carSpec.fuel + parkingFee;
+      const carTotalKrw = yenToKrw(carTotalYen);
+      const carPerPaxKrw = Math.round(carTotalKrw / calcPax);
+
+      // Public Transit: SunQ Pass North Kyushu 3-day (9,000) covers Day 1~3 buses (Dazaifu, Yufuin, Beppu, Hakata) + Day 4 subway/bus (1,500)
+      const sunqPass = 9000;
+      const day4Local = 1500;
+      const transitPerPaxYen = sunqPass + day4Local;
+      const transitTotalYen = transitPerPaxYen * calcPax;
+      const transitTotalKrw = yenToKrw(transitTotalYen);
+      const transitPerPaxKrw = Math.round(transitTotalKrw / calcPax);
+
+      document.getElementById('car-total-krw').textContent = fmtKrw(carTotalKrw);
+      document.getElementById('car-total-sub').textContent = `총 ${fmtYen(carTotalYen)} · 1인당 ${fmtKrw(carPerPaxKrw)}`;
+      document.getElementById('car-breakdown').innerHTML = `
+        <li><span class="cost-label">${carSpec.label} 3박4일 (면책·NOC 포함)</span><span class="cost-amount">${fmtYen(carSpec.rental)}</span></li>
+        <li><span class="cost-label">규슈·오이타 고속도로 통행료 + ETC</span><span class="cost-amount">${fmtYen(carSpec.toll + etcFee)}</span></li>
+        <li><span class="cost-label">주차비 (하카타 2박 + 다자이후·유후인)</span><span class="cost-amount">${fmtYen(parkingFee)}</span></li>
+        <li><span class="cost-label">유류비 (약 320km, 만탄 반납)</span><span class="cost-amount">${fmtYen(carSpec.fuel)}</span></li>
+      `;
+
+      document.getElementById('transit-total-krw').textContent = fmtKrw(transitTotalKrw);
+      document.getElementById('transit-total-sub').textContent = `총 ${fmtYen(transitTotalYen)} · 1인당 ${fmtKrw(transitPerPaxKrw)}`;
+      document.getElementById('transit-breakdown').innerHTML = `
+        <li><span class="cost-label">산큐패스 북부규슈 3일권 (Day 1~3 버스 무제한, ${calcPax}인)</span><span class="cost-amount">${fmtYen(sunqPass * calcPax)}</span></li>
+        <li><span class="cost-label">↳ 공항·다자이후·유후인·벳푸·시내버스 전부 포함!</span><span class="cost-amount">0엔</span></li>
+        <li><span class="cost-label">Day 4 시내 지하철 · 라라포트 · 공항버스 (${calcPax}인)</span><span class="cost-amount">${fmtYen(day4Local * calcPax)}</span></li>
+      `;
+
+      const carWins = carTotalKrw <= transitTotalKrw;
+      document.getElementById('car-card').classList.toggle('winner', carWins);
+      document.getElementById('transit-card').classList.toggle('winner', !carWins);
+      document.getElementById('car-winner-tag').style.display = carWins ? 'inline-block' : 'none';
+      document.getElementById('transit-winner-tag').style.display = !carWins ? 'inline-block' : 'none';
+
+      const maxVal = Math.max(carTotalKrw, transitTotalKrw);
+      document.getElementById('bar-car').style.width = Math.round((carTotalKrw / maxVal) * 100) + '%';
+      document.getElementById('bar-transit').style.width = Math.round((transitTotalKrw / maxVal) * 100) + '%';
+      document.getElementById('bar-car-label').textContent = fmtKrw(carTotalKrw);
+      document.getElementById('bar-transit-label').textContent = fmtKrw(transitTotalKrw);
+
+      const diff = Math.abs(carTotalKrw - transitTotalKrw);
+      const verdictEl = document.getElementById('verdict-text');
+      if (carWins) {
+        verdictEl.innerHTML = `<strong>${calcPax}인 기준 렌터카가 약 ${fmtKrw(diff)} 더 저렴</strong>합니다.<br />3~4인 여행이라면 유후인·벳푸 자유 드라이브가 가능한 렌터카(또는 Day 2~3만 1박 2일 단기 렌트)가 매우 효율적입니다.`;
+      } else {
+        verdictEl.innerHTML = `<strong>${calcPax}인 기준 대중교통(산큐패스)이 약 ${fmtKrw(diff)} 더 경제적</strong>입니다.<br />후쿠오카~유후인~벳푸는 직행버스 노선이 매우 잘 되어 있어 1~2인 초행 여행자에게 대중교통을 강력 추천합니다.`;
+      }
+
+      const basePerPax = 1050000; // 항공 37만 + 하카타2박/유후인료칸1박 40만 + 식비/입장 28만
+      document.getElementById('grand-car').textContent = '약 ' + Math.round((basePerPax + carPerPaxKrw) / 10000) + '만 원';
+      document.getElementById('grand-transit').textContent = '약 ' + Math.round((basePerPax + transitPerPaxKrw) / 10000) + '만 원';
+    }
+
+    document.querySelectorAll('#pax-selector .seg-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#pax-selector .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); calcPax = Number(b.dataset.pax); updateCalculator();
+    }));
+    document.querySelectorAll('#car-selector .seg-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#car-selector .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); calcCar = b.dataset.car; updateCalculator();
+    }));
+    document.getElementById('fx-rate').addEventListener('input', e => {
+      fxRate = Number(e.target.value); document.getElementById('fx-label').textContent = fxRate + '원'; updateCalculator();
+    });
+
+    renderTimetable(); renderMap(); renderSpots(); updateCalculator();
+    const savedKey = localStorage.getItem('hiroshima_gmaps_key');
+    if (savedKey) loadGoogleMapsApi(savedKey);
+  </script>
+  <script src="spot-modal.js"></script>
+</body>
+</html>

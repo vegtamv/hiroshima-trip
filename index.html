@@ -72,6 +72,39 @@
       flex-wrap: wrap;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .city-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      gap: 2px;
+    }
+
+    .city-tab {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .city-tab:hover { color: var(--ink-primary); }
+    .city-tab.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
     .brand {
       display: flex;
       align-items: baseline;
@@ -1271,7 +1304,40 @@
         gap: 8px;
       }
 
-      .brand {
+      .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .city-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      gap: 2px;
+    }
+
+    .city-tab {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .city-tab:hover { color: var(--ink-primary); }
+    .city-tab.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .brand {
         flex-direction: column;
         gap: 2px;
       }
@@ -1419,10 +1485,14 @@
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-title">청주 ⇄ 히로시마 여행 플래너</span>
+      <div class="brand-wrap">
+        <div class="city-switcher" aria-label="여행지 버전 전환">
+          <a class="city-tab active" href="index.html">히로시마</a>
+          <a class="city-tab" href="sapporo.html">삿포로·홋카이도</a>
+          <a class="city-tab" href="fukuoka.html">후쿠오카·유후인</a>
+        </div>
         <span class="brand-dates">2026.12.29(화) — 2027.01.01(금)</span>
-      </a>
+      </div>
       <nav class="nav-links" aria-label="주요 섹션 이동">
         <a href="#schedule-map">일정 · 지도</a>
         <a href="#holiday-onsen">연말영업 · 온천</a>
@@ -2766,5 +2836,6 @@
       loadGoogleMapsApi(savedGmapsKey);
     }
   </script>
+  <script src="spot-modal.js"></script>
 </body>
 </html>
