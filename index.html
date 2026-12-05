@@ -2192,13 +2192,36 @@
             path,
             geodesic: true,
             strokeColor: DAY_META[day].color,
-            strokeOpacity: 0.78,
-            strokeWeight: 3,
+            strokeOpacity: 0.82,
+            strokeWeight: 3.5,
             map: gMap
           });
           gPolylines.push(poly);
         }
       });
+
+      // Connect last stop of each day to first stop of the next day
+      if (currentDay === 'all') {
+        for (let d = 1; d <= 3; d++) {
+          const prevDay = byDay[d];
+          const nextDay = byDay[d + 1];
+          if (prevDay && prevDay.length && nextDay && nextDay.length) {
+            const connector = new google.maps.Polyline({
+              path: [prevDay[prevDay.length - 1], nextDay[0]],
+              geodesic: true,
+              strokeColor: DAY_META[d + 1].color,
+              strokeOpacity: 0,
+              icons: [{
+                icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.65, scale: 3 },
+                offset: '0',
+                repeat: '12px'
+              }],
+              map: gMap
+            });
+            gPolylines.push(connector);
+          }
+        }
+      }
 
       if (filtered.length > 0) {
         gMap.fitBounds(bounds, 40);
@@ -2243,12 +2266,45 @@
         if (coords.length > 1) {
           L.polyline(coords, {
             color: DAY_META[day].color,
-            weight: 3,
-            opacity: 0.72,
-            dashArray: currentMode === 'transit' ? '6, 6' : null
+            weight: 3.5,
+            opacity: 0.82,
+            dashArray: currentMode === 'transit' ? '8, 6' : null
           }).addTo(routeLayer);
         }
       });
+
+      // Connect last stop of each day to first stop of the next day
+      if (currentDay === 'all') {
+        for (let d = 1; d <= 3; d++) {
+          const prevDay = byDay[d];
+          const nextDay = byDay[d + 1];
+          if (prevDay && prevDay.length && nextDay && nextDay.length) {
+            L.polyline([prevDay[prevDay.length - 1], nextDay[0]], {
+              color: DAY_META[d + 1].color,
+              weight: 2.5,
+              opacity: 0.55,
+              dashArray: '4, 7'
+            }).addTo(routeLayer);
+          }
+        }
+      } else {
+        // When viewing Day 2~4 individually, draw a subtle connector from the previous day's last stop
+        const dayNum = Number(currentDay);
+        if (dayNum > 1) {
+          const prevItems = ITINERARY.filter(it => it.day === dayNum - 1);
+          const currItems = ITINERARY.filter(it => it.day === dayNum);
+          if (prevItems.length && currItems.length) {
+            const lastPrev = prevItems[prevItems.length - 1];
+            const firstCurr = currItems[0];
+            L.polyline([[lastPrev.lat, lastPrev.lng], [firstCurr.lat, firstCurr.lng]], {
+              color: DAY_META[dayNum].color,
+              weight: 2.5,
+              opacity: 0.45,
+              dashArray: '4, 7'
+            }).addTo(routeLayer);
+          }
+        }
+      }
 
       if (bounds.length > 0) {
         map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
