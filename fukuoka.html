@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>청주 ⇄ 후쿠오카·유후인 3박 4일 연말연시·온천 여행 플래너 (12/29~1/1)</title>
   <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -1062,8 +1063,8 @@
     const tileEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
     const tileGsi = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', { attribution: '&copy; 일본 국토지리원 (GSI)', maxZoom: 18 });
 
-    tileOsm.addTo(map);
-    L.control.layers({ '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri, '일본 상세 지도 (GSI)': tileGsi }, null, { position: 'topright' }).addTo(map);
+    tileEsri.addTo(map);
+    L.control.layers({ '도로·관광 지도 (Esri)': tileEsri, '기본 지도 (OSM)': tileOsm, '일본 상세 지도 (GSI)': tileGsi }, null, { position: 'topright' }).addTo(map);
 
     const markerLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
