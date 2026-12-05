@@ -2499,7 +2499,7 @@
                   </div>
                   <p class="tl-desc">${item.desc}</p>
                   <div class="tl-transit ${currentMode === 'car' ? 'car-mode' : ''}">
-                    <strong>${currentMode === 'car' ? '🚗 렌터카' : '🚆 대중교통'}:</strong>
+                    <strong style="display:block; margin-bottom:4px;">${currentMode === 'car' ? '🚗 렌터카 이동 안내' : '🚆 대중교통 이동 안내'}</strong>
                     ${currentMode === 'car' ? item.car : item.transit}
                   </div>
                 </div>
