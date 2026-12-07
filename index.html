@@ -2238,9 +2238,9 @@
       maxZoom: 18
     });
 
-    tileEsri.addTo(map);
+    tileOsm.addTo(map);
     L.control.layers(
-      { '도로·관광 지도 (Esri)': tileEsri, '기본 지도 (OSM)': tileOsm, '일본 상세 지도 (GSI)': tileGsi },
+      { '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri, '일본 상세 지도 (GSI)': tileGsi },
       null,
       { position: 'topright' }
     ).addTo(map);

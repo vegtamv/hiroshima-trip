@@ -675,6 +675,72 @@
       .spot-modal-hero { height: 200px; }
       .spot-modal-body { padding: 16px 16px 20px; }
     }
+
+    /* Mobile Sticky Split View: Keep Map Pinned at Top While Scrolling All 4 Days */
+    .mobile-map-toggle {
+      display: none;
+    }
+    @media (max-width: 1024px) {
+      .workspace {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+      }
+      .map-panel {
+        order: -1 !important;
+        position: sticky !important;
+        top: 52px !important;
+        z-index: 800 !important;
+        box-shadow: 0 8px 20px rgba(16, 36, 51, 0.14);
+        border-color: #bfd0de !important;
+      }
+      .map-panel #trip-map,
+      .map-panel #google-map {
+        height: 245px !important;
+        transition: height 0.2s ease;
+      }
+      .map-panel.map-expanded #trip-map,
+      .map-panel.map-expanded #google-map {
+        height: 410px !important;
+      }
+      .map-panel.map-collapsed #trip-map,
+      .map-panel.map-collapsed #google-map {
+        height: 0 !important;
+      }
+      .map-panel .map-toolbar {
+        padding: 8px 12px !important;
+        gap: 6px !important;
+      }
+      .map-panel .map-legend {
+        font-size: 0.74rem !important;
+        gap: 8px !important;
+      }
+      .map-panel .map-footer-tip {
+        display: none !important;
+      }
+      .mobile-map-toggle {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #bfd0de;
+        background: #eaf2f8;
+        color: #102433;
+        padding: 5px 9px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+    }
+    @media (max-width: 640px) {
+      .map-panel {
+        top: 82px !important;
+      }
+      .map-panel #trip-map,
+      .map-panel #google-map {
+        height: 225px !important;
+      }
+    }
   `;
   document.head.appendChild(style);
 
@@ -934,11 +1000,51 @@
     totalBox.parentNode.insertBefore(div, totalBox);
   }
 
+  function initMobileStickyMap() {
+    const mapPanel = document.querySelector('.map-panel');
+    const actions = document.querySelector('.map-actions');
+    if (!mapPanel || !actions || document.getElementById('mobile-map-size-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'mobile-map-size-btn';
+    btn.className = 'mobile-map-toggle';
+    btn.textContent = '지도 크게';
+    let state = 0; // 0: normal(225px), 1: expanded(410px), 2: collapsed(0px)
+
+    btn.addEventListener('click', () => {
+      state = (state + 1) % 3;
+      mapPanel.classList.toggle('map-expanded', state === 1);
+      mapPanel.classList.toggle('map-collapsed', state === 2);
+      btn.textContent = state === 0 ? '지도 크게' : state === 1 ? '지도 접기' : '지도 펼치기';
+      setTimeout(() => {
+        if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+      }, 220);
+    });
+    actions.appendChild(btn);
+
+    // If user taps a timetable item while map is collapsed, automatically re-open it
+    const tl = document.getElementById('timetable-container');
+    if (tl) {
+      tl.addEventListener('click', () => {
+        if (state === 2) {
+          state = 0;
+          mapPanel.classList.remove('map-collapsed', 'map-expanded');
+          btn.textContent = '지도 크게';
+          setTimeout(() => {
+            if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+          }, 220);
+        }
+      });
+    }
+  }
+
   // Observe DOM updates (when user switches Day tabs, Mode, or Spot category filters)
   function initEnhancers() {
     enhanceTimetable();
     enhanceSpots();
     injectStaySummary();
+    initMobileStickyMap();
 
     const tlContainer = document.getElementById('timetable-container');
     if (tlContainer) {

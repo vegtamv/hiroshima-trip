@@ -1454,8 +1454,8 @@
     const tileEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
     const tileGsi = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', { attribution: '&copy; 일본 국토지리원 (GSI)', maxZoom: 18 });
 
-    tileEsri.addTo(map);
-    L.control.layers({ '도로·관광 지도 (Esri)': tileEsri, '기본 지도 (OSM)': tileOsm, '일본 상세 지도 (GSI)': tileGsi }, null, { position: 'topright' }).addTo(map);
+    tileOsm.addTo(map);
+    L.control.layers({ '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri, '일본 상세 지도 (GSI)': tileGsi }, null, { position: 'topright' }).addTo(map);
 
     const markerLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);

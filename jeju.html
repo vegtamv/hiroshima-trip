@@ -926,8 +926,8 @@
     const map = L.map('trip-map', { scrollWheelZoom: false }).setView([33.38, 126.55], 10);
     const tileOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 });
     const tileEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
-    tileEsri.addTo(map);
-    L.control.layers({ '도로·관광 지도 (Esri)': tileEsri, '기본 지도 (OSM)': tileOsm }, null, { position: 'topright' }).addTo(map);
+    tileOsm.addTo(map);
+    L.control.layers({ '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri }, null, { position: 'topright' }).addTo(map);
 
     const markerLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
