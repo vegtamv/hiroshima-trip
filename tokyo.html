@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>청주 ⇄ 도쿄 3박 4일 완전 정복 가이드 (12/29~1/1 · 디즈니/하코네 선택)</title>
+  <title>청주 ⇄ 도쿄·하코네(만텐노 호시) 3박 4일 최종 확정 가이드 (12/29~1/1)</title>
   <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
@@ -24,9 +24,9 @@
       --accent-onsen-soft: #e4f4ee;
       --accent-sunset: #b86f21;
       --accent-sunset-soft: #fbf1e4;
-      --day1: #d97706;
-      --day2: #1e5288;
-      --day3: #287a5e;
+      --day1: #1e5288;
+      --day2: #287a5e;
+      --day3: #d97706;
       --day4: #c4382b;
       --font-sans: 'NanumSquare', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -84,14 +84,25 @@
     .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
 
     /* Hero */
-    .hero { background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); padding: 36px 0 32px; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: end; }
-    .hero h1 { font-size: clamp(1.85rem, 3.4vw, 2.65rem); line-height: 1.3; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 14px; }
-    .hero-desc { color: var(--ink-secondary); font-size: 0.96rem; max-width: 62ch; margin-bottom: 18px; }
+    .hero { background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); padding: 34px 0 30px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: end; }
+    .hero h1 { font-size: clamp(1.8rem, 3.2vw, 2.55rem); line-height: 1.3; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .hero-desc { color: var(--ink-secondary); font-size: 0.95rem; max-width: 62ch; margin-bottom: 14px; }
 
-    /* One-Page Summary Strip (Matches user's reference!) */
+    .alert-strip {
+      background: var(--accent-torii-soft);
+      border: 1px solid #f0c2bc;
+      color: #8f2217;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    /* One-Page Summary Strip */
     .summary-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px;
     }
     .sum-pill {
       background: var(--bg-canvas); border: 1px solid var(--border-hairline);
@@ -101,7 +112,7 @@
       display: inline-block; color: #ffffff; font-size: 0.74rem; font-weight: 800;
       padding: 2px 8px; border-radius: 5px; margin-bottom: 5px;
     }
-    .sum-pill strong { display: block; color: var(--ink-primary); font-size: 0.9rem; line-height: 1.45; }
+    .sum-pill strong { display: block; color: var(--ink-primary); font-size: 0.89rem; line-height: 1.45; }
 
     /* Flight Strip */
     .flight-strip { background: var(--ink-primary); color: #f4f7fa; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
@@ -120,31 +131,8 @@
 
     .section { padding: 44px 0; }
     .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-    .section-head h2 { font-size: 1.58rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-head h2 { font-size: 1.56rem; font-weight: 800; letter-spacing: -0.02em; }
     .section-head p { color: var(--ink-secondary); font-size: 0.94rem; margin-top: 4px; }
-
-    /* Day 3 Option Switcher Banner */
-    .day3-banner {
-      background: linear-gradient(135deg, #102433 0%, #1e4268 100%);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 18px 22px;
-      margin-bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .day3-banner h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 3px; }
-    .day3-banner p { font-size: 0.84rem; color: #c7dced; }
-    .day3-switch { display: inline-flex; background: rgba(255,255,255,0.14); padding: 4px; border-radius: 10px; gap: 4px; }
-    .day3-btn {
-      border: none; background: transparent; color: #dce9f5;
-      padding: 9px 16px; border-radius: 7px; font-size: 0.88rem; font-weight: 800;
-      cursor: pointer; font-family: inherit; transition: all 0.15s; white-space: nowrap;
-    }
-    .day3-btn.active { background: #ffffff; color: #102433; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
 
     /* Beginner Guide */
     .beginner-guide { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 18px 20px; margin-bottom: 22px; }
@@ -212,16 +200,16 @@
     #google-map { width: 100%; height: 580px; display: none; }
     .map-footer-tip { padding: 10px 16px; font-size: 0.8rem; color: var(--ink-muted); background: #fafcfd; border-top: 1px solid var(--border-hairline); }
 
-    /* Hotels & Holiday */
+    /* Hotels */
     .hotel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .hotel-card {
       background: var(--bg-surface); border: 1px solid var(--border-hairline);
       border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
     }
-    .hotel-card.best { border: 2px solid var(--accent-sea); }
+    .hotel-card.confirmed { border: 2px solid var(--accent-onsen); background: #f7fcfa; }
     .hotel-card h3 { font-size: 1.05rem; font-weight: 800; }
-    .hotel-price { font-size: 1.1rem; font-weight: 800; color: var(--accent-sea); font-variant-numeric: tabular-nums; }
-    .hotel-list { padding-left: 18px; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.7; }
+    .hotel-price { font-size: 1.05rem; font-weight: 800; color: var(--accent-sea); font-variant-numeric: tabular-nums; }
+    .hotel-list { padding-left: 18px; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.72; }
 
     /* Spots */
     .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -238,8 +226,7 @@
     .spot-fee { color: var(--ink-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
     .locate-btn { border: none; background: var(--accent-sea-soft); color: var(--accent-sea); padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-    /* Budget Summary */
-    .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    /* Budget */
     .panel { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 22px 24px; }
     .panel h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
     .panel-sub { font-size: 0.86rem; color: var(--ink-secondary); margin-bottom: 14px; }
@@ -261,7 +248,7 @@
     .custom-pin { width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(16,36,51,0.35); }
 
     @media (max-width: 1024px) {
-      .hero-grid, .workspace, .hotel-grid, .budget-grid { grid-template-columns: 1fr; }
+      .hero-grid, .workspace, .hotel-grid { grid-template-columns: 1fr; }
       .summary-strip, .guide-grid { grid-template-columns: repeat(2, 1fr); }
       .map-panel { position: static; }
       #trip-map, #google-map { height: 420px; }
@@ -272,18 +259,16 @@
       .brand-wrap { width: 100%; justify-content: space-between; }
       .nav-links { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 4px; }
       .nav-links a { white-space: nowrap; font-size: 0.84rem; padding: 5px 10px; background: var(--bg-canvas); }
-      .hero h1 { font-size: 1.6rem; }
+      .hero h1 { font-size: 1.56rem; }
       .summary-strip, .guide-grid { grid-template-columns: 1fr; }
       .flight-leg { grid-template-columns: 1fr; gap: 8px; }
-      .day3-banner { padding: 16px; }
-      .day3-switch { width: 100%; }
-      .day3-btn { flex: 1; padding: 8px 10px; font-size: 0.82rem; }
       .day-tabs, .filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
       .day-tab, .filter-btn { white-space: nowrap; flex-shrink: 0; }
       .timeline-item { grid-template-columns: 1fr; gap: 6px; padding: 14px 16px; }
       .tl-time { display: flex; align-items: center; gap: 8px; color: var(--accent-sea); }
       .tl-duration, .tl-cost-pill { margin-top: 0; }
-      #trip-map, #google-map { height: 360px; }
+      .cost-rows li { flex-direction: column; gap: 2px; }
+      .cost-amount { text-align: left; }
     }
   </style>
 </head>
@@ -296,7 +281,7 @@
           <a class="city-tab" href="index.html">히로시마</a>
           <a class="city-tab" href="sapporo.html">삿포로</a>
           <a class="city-tab" href="fukuoka.html">후쿠오카</a>
-          <a class="city-tab active" href="tokyo.html">도쿄 확정</a>
+          <a class="city-tab active" href="tokyo.html">도쿄·하코네 확정</a>
           <a class="city-tab" href="jeju.html">제주도</a>
           <a class="city-tab" href="compare.html" style="color:var(--accent-sea);">5곳 비교</a>
         </div>
@@ -304,7 +289,7 @@
       </div>
       <nav class="nav-links" aria-label="주요 섹션 이동">
         <a href="#schedule-map">상세동선 · 지도</a>
-        <a href="#hotels">추천 숙소</a>
+        <a href="#hotels">일차별 숙소</a>
         <a href="#spots">관광지 · 사진</a>
         <a href="#budget">전체 예상 금액</a>
       </nav>
@@ -316,11 +301,16 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <h1>도쿄 3박 4일 완전 정복 가이드<br />이 페이지 하나만 보고 그대로 이동하세요</h1>
+          <h1>도쿄 · 하코네(만텐노 호시)<br />3박 4일 최종 확정 가이드</h1>
           <p class="hero-desc">
-            청주 출발 에어로케이 직항(오전 출발 · 저녁 귀국)에 맞춘 초행자용 실전 도쿄 일정입니다.<br />
-            출구 번호, 전철 노선 색깔, 환승역, 요금, 식사, 면세 키오스크 순서까지 빠짐없이 정리했습니다.
+            첫날 시부야·시부야 스카이 → 둘째날 하코네 프리패스 &amp; 만텐노 호시 1박 →<br />
+            셋째날 아사쿠사·도쿄타워/롯폰기 야경 → 넷째날 쇼핑·면세 키오스크·귀국까지<br />
+            이 화면 하나만 보면서 그대로 이동할 수 있게 시간·출구·노선·금액을 모두 정리했습니다.
           </p>
+          <div class="alert-strip">
+            ⏰ <b>시부야 스카이 12/29(화) 일몰 티켓 오픈 D-5!</b><br />
+            방문 14일 전 자정 → <b>12월 15일(화) 00:00 (12/14 밤 12시 정각)</b>에 16:00~16:20 타임 예매 필수! (입장 시 일행 전원 여권 원본 필수)
+          </div>
         </div>
 
         <div class="flight-strip" aria-label="청주 도쿄 항공편 정보">
@@ -347,7 +337,8 @@
             <span class="flight-no">RF323</span>
           </div>
           <div class="flight-note">
-            네이버 항공권 경유 투어비스·PRIVIA·와이페이모어(무료 위탁수하물 포함)로 발권 시 공홈 대비 5~7만 원 절약!
+            1박차 신주쿠 → 2박차 하코네 만텐노 호시(오히라다이역 도보 2분) → 3박차 우에노/아사쿠사로<br />
+            공항·시부야·하코네·아사쿠사·귀국 동선이 한 번도 꼬이지 않습니다!
           </div>
         </div>
       </div>
@@ -355,20 +346,20 @@
       <!-- One-Page Visual Summary Strip -->
       <div class="summary-strip">
         <div class="sum-pill">
-          <span class="sum-badge" style="background:var(--day1)">1일차 · 도착 (12/29)</span>
-          <strong>아사쿠사 → 무료 전망대 · 스카이트리 · 배</strong>
+          <span class="sum-badge" style="background:var(--day1)">1일차 · 12/29(화)</span>
+          <strong>나리타 → 시부야 · 시부야 스카이 → 저녁 신주쿠</strong>
         </div>
         <div class="sum-pill">
-          <span class="sum-badge" style="background:var(--day2)">2일차 · 노는 날 1 (12/30)</span>
-          <strong>하라주쿠 → 시부야 노을 → 신주쿠</strong>
+          <span class="sum-badge" style="background:var(--day2)">2일차 · 12/30(수)</span>
+          <strong>하코네 프리패스 일주 · 만텐노 호시 온천 1박</strong>
         </div>
         <div class="sum-pill">
-          <span class="sum-badge" style="background:var(--day3)">3일차 · 선택 Day (12/31)</span>
-          <strong id="sum-day3-text">도쿄 디즈니랜드 풀데이 (또는 하코네)</strong>
+          <span class="sum-badge" style="background:var(--day3)">3일차 · 12/31(목)</span>
+          <strong>아사쿠사·무료전망대·스카이트리 → 도쿄타워/롯폰기</strong>
         </div>
         <div class="sum-pill">
-          <span class="sum-badge" style="background:var(--day4)">4일차 · 떠나는 날 (01/01)</span>
-          <strong>쇼핑 → 짐 부치기 전 면세 키오스크 → 귀국</strong>
+          <span class="sum-badge" style="background:var(--day4)">4일차 · 01/01(금)</span>
+          <strong>우에노·도쿄역 쇼핑 → 면세 키오스크 → 귀국</strong>
         </div>
       </div>
     </div>
@@ -379,49 +370,37 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>초행자용 3박 4일 상세 동선 &amp; 지도</h2>
-          <p>아래 버튼으로 <b>3일차(디즈니랜드 vs 하코네)</b>를 바꾸면 일정·지도·예산이 한꺼번에 바뀝니다.</p>
-        </div>
-      </div>
-
-      <!-- Day 3 Interactive Option Switch -->
-      <div class="day3-banner">
-        <div>
-          <h3>3일차(12/31 목) 코스 선택: 디즈니랜드 OR 하코네 온천</h3>
-          <p id="day3-banner-desc">현재 <b>도쿄 디즈니랜드</b> 코스를 보고 있습니다. (3박 아사쿠사·우에노 연박 기준 · 짐 이동 없음!)</p>
-        </div>
-        <div class="day3-switch" role="group" aria-label="3일차 코스 선택">
-          <button class="day3-btn active" data-opt="disney">🏰 3일차: 디즈니랜드</button>
-          <button class="day3-btn" data-opt="hakone">♨️ 3일차: 하코네 (8시 전 출발)</button>
+          <h2>최종 확정 3박 4일 상세 동선 &amp; 지도</h2>
+          <p>모바일에서는 지도가 화면 위쪽에 고정되어 3~4일차를 볼 때도 지도와 일정을 동시에 확인할 수 있습니다.</p>
         </div>
       </div>
 
       <!-- Beginner Essentials -->
       <div class="beginner-guide">
         <div class="beginner-guide-head">
-          <h3>출발 전 폰에 준비할 4가지 (이것만 챙기면 길 잃을 일 0%)</h3>
-          <span>전철·결제·면세 완벽 대비</span>
+          <h3>출발 전 체크리스트 4가지 (하코네 만텐노 호시 동선 핵심!)</h3>
+          <span>짐 관리 + 예약 시간만 지키면 완벽</span>
         </div>
         <div class="guide-grid">
           <div class="guide-card">
-            <strong>1. 모바일 Suica (또는 Welcome Suica)</strong>
-            아이폰 지갑 앱에서 Suica 추가(애플페이 충전) 또는 나리타공항 자판기 구매!<br />
-            JR·지하철·편의점·코인락커 전부 태그 한 번으로 해결됩니다.
+            <strong>1. 시부야 스카이 (12/15 00:00!)</strong>
+            12/29(화) 방문분은 <b>12월 15일 00:00</b>에 열립니다.<br />
+            16:00~16:20 타임 추천 · <b>일행 전원 여권 원본</b> 필수!
           </div>
           <div class="guide-card">
-            <strong>2. 필수 사전 예약 2가지</strong>
-            ① <b>시부야 스카이</b>(12/30 일몰 16:00~16:20 타임 · <b>14일 전 00:00 오픈 → 12/16 자정!</b> · 여권 원본 필수)<br />
-            ② <b>디즈니랜드 티켓</b>(12/31 성인 11,900엔 · 현장 판매 없음!) 또는 <b>하코네 로망스카</b>
+            <strong>2. 만텐노 호시 위치 최고!</strong>
+            하코네 등산전차 <b>오히라다이역(大平台駅) 도보 2분</b>!<br />
+            아침에 오히라다이역 내려 짐 먼저 맡기고 가볍게 하코네 일주하세요.
           </div>
           <div class="guide-card">
-            <strong>3. 구글 지도 + 환승 확인법</strong>
-            도쿄 전철은 <b>색깔과 알파벳</b>만 보면 됩니다!<br />
-            예: 긴자선 = <b>주황색 G</b> / 야마노테선 = <b>초록색 JY</b> / 아사쿠사선 = <b>분홍색 A</b>
+            <strong>3. 큰 캐리어 1박 이동 꿀팁</strong>
+            하코네는 1박용 작은 가방만 챙기고, 큰 캐리어는 1박차 신주쿠 호텔에서<br />
+            <b>3박차 우에노 호텔로 택배(약 2,000엔)</b> 보내면 천국입니다!
           </div>
           <div class="guide-card">
-            <strong>4. 면세(Tax-Free) 출국 규칙</strong>
-            면세로 산 화장품·과자 밀봉 봉투는 일본 내에서 <b>절대 개봉 금지!</b><br />
-            귀국 날 짐 부치기 전 여권·면세 내역을 확인하고 세관 키오스크에서 여권을 스캔하세요.
+            <strong>4. 모바일 Suica + 하코네 프리패스</strong>
+            도쿄 시내는 <b>애플페이 Suica</b>(또는 Welcome Suica),<br />
+            하코네(2~3일차)는 신주쿠에서 <b>하코네 프리패스 2일권(7,100엔)</b>!
           </div>
         </div>
       </div>
@@ -429,22 +408,22 @@
       <div class="controls-bar">
         <div class="day-tabs" role="tablist" aria-label="일자 필터">
           <button class="day-tab active" data-day="all">전체 4일</button>
-          <button class="day-tab" data-day="1">1일차 · 도착 (12/29)</button>
-          <button class="day-tab" data-day="2">2일차 · 노는날1 (12/30)</button>
-          <button class="day-tab" data-day="3">3일차 · 선택Day (12/31)</button>
-          <button class="day-tab" data-day="4">4일차 · 귀국 (01/01)</button>
+          <button class="day-tab" data-day="1">1일차 · 시부야 (12/29)</button>
+          <button class="day-tab" data-day="2">2일차 · 하코네 (12/30)</button>
+          <button class="day-tab" data-day="3">3일차 · 아사쿠사·타워 (12/31)</button>
+          <button class="day-tab" data-day="4">4일차 · 쇼핑·귀국 (01/01)</button>
         </div>
       </div>
 
       <div class="workspace">
         <div class="timetable-wrap" id="timetable-container"></div>
 
-        <aside class="map-panel" aria-label="도쿄 여행 지도">
+        <aside class="map-panel" aria-label="도쿄 하코네 여행 지도">
           <div class="map-toolbar">
             <div class="map-legend">
-              <span class="legend-item"><span class="day-dot" style="background:var(--day1)"></span>1일차 아사쿠사</span>
-              <span class="legend-item"><span class="day-dot" style="background:var(--day2)"></span>2일차 하라주쿠·시부야·신주쿠</span>
-              <span class="legend-item"><span class="day-dot" style="background:var(--day3)"></span>3일차 <span id="legend-day3">디즈니</span></span>
+              <span class="legend-item"><span class="day-dot" style="background:var(--day1)"></span>1일차 시부야·신주쿠</span>
+              <span class="legend-item"><span class="day-dot" style="background:var(--day2)"></span>2일차 하코네(만텐노호시)</span>
+              <span class="legend-item"><span class="day-dot" style="background:var(--day3)"></span>3일차 아사쿠사·타워</span>
               <span class="legend-item"><span class="day-dot" style="background:var(--day4)"></span>4일차 쇼핑·귀국</span>
             </div>
             <div class="map-actions">
@@ -469,53 +448,51 @@
     </div>
   </section>
 
-  <!-- Section 2: Recommended Hotels -->
+  <!-- Section 2: Day-by-Day Hotels -->
   <section class="section" id="hotels" style="background: var(--bg-surface); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>초행자 추천 숙소 (3박 연박 거점 + 하코네 온천 1박 옵션)</h2>
-          <p>이 일정(1일차 아사쿠사 + 4일차 쇼핑·나리타 귀국)에서는 <b>아사쿠사 또는 우에노 3박 연박</b>이 짐 옮길 필요 없이 가장 완벽합니다!</p>
+          <h2>일차별 최적 숙소 구성 (2박차 만텐노 호시 확정 기준)</h2>
+          <p>1박차 <b>신주쿠(또는 시부야)</b> → 2박차 <b>하코네 만텐노 호시</b> → 3박차 <b>우에노(또는 아사쿠사)</b>로 잡으면<br />매 일차 이동 시간이 최소화되고 4일차 공항 직행까지 완벽하게 떨어집니다.</p>
         </div>
       </div>
 
       <div class="hotel-grid">
-        <article class="hotel-card best">
+        <article class="hotel-card">
           <div>
-            <span class="badge spot" style="margin-bottom:6px; display:inline-block;">최고 추천 · 3박 연박</span>
-            <h3>1. 아사쿠사 (대욕장 온천 호텔)</h3>
+            <span class="badge spot" style="margin-bottom:6px; display:inline-block;">1박차 · 12/29(화) 추천</span>
+            <h3>신주쿠 (또는 시부야) 시내 호텔</h3>
+            <div class="hotel-price">1박 2인 약 18~27만 원</div>
+          </div>
+          <ul class="hotel-list">
+            <li><b>추천 호텔:</b> <b>호텔 그레이서리 신주쿠</b> / <b>소테츠 프레사 인 히가시신주쿠</b> / <b>APA 호텔 신주쿠 가부키초 타워</b></li>
+            <li><b>선정 이유:</b> 나리타 익스프레스(N'EX) 환승 없이 직행! 첫날 시부야(7분) 다녀와 신주쿠 저녁 먹고, 다음 날 아침 오다큐 신주쿠역에서 바로 하코네 출발!</li>
+          </ul>
+        </article>
+
+        <article class="hotel-card confirmed">
+          <div>
+            <span class="badge onsen" style="margin-bottom:6px; display:inline-block;">2박차 · 12/30(수) 확정!</span>
+            <h3>하코네 만텐노 호시 (満天の星)</h3>
+            <div class="hotel-price">오히라다이역 도보 1~3분</div>
+          </div>
+          <ul class="hotel-list">
+            <li><b>주소:</b> 神奈川県足柄下郡箱根町大平台386</li>
+            <li><b>핵심 매력:</b> 아늑한 <b>무료 전세(대절) 가족탕</b> 보유! 하코네 등산전차 <b>오히라다이역</b>과 등산버스 <b>오히라다이 정류장</b> 바로 앞이라 접근성 최상.</li>
+            <li><b>동선 팁:</b> 오전에 짐 먼저 맡기고 하코네 일주 후, H노선 버스로 숙소 바로 앞에 내려 체크인!</li>
+          </ul>
+        </article>
+
+        <article class="hotel-card">
+          <div>
+            <span class="badge food" style="margin-bottom:6px; display:inline-block;">3박차 · 12/31(목) 추천</span>
+            <h3>우에노 (또는 아사쿠사) 호텔</h3>
             <div class="hotel-price">1박 2인 약 18~26만 원</div>
           </div>
           <ul class="hotel-list">
-            <li><b>추천 호텔:</b> <b>오야도 노노 아사쿠사</b>(천연온천 대욕장 + 무료 야식 라멘!) / <b>리치몬드 호텔 프리미어 아사쿠사</b> / <b>호텔 그레이서리 아사쿠사</b></li>
-            <li><b>장점:</b> 나리타공항에서 <b>스카이액세스 특급 55분 환승 없이 직행!</b> 1일차 아사쿠사·스카이트리 전부 도보권.</li>
-            <li><b>디즈니/시부야:</b> 긴자선(주황색) 타고 시부야 직행, 아사쿠사선→마이하마(디즈니) 45분.</li>
-          </ul>
-        </article>
-
-        <article class="hotel-card">
-          <div>
-            <span class="badge food" style="margin-bottom:6px; display:inline-block;">교통·쇼핑 최강 · 3박 연박</span>
-            <h3>2. 우에노 (스카이라이너 직행)</h3>
-            <div class="hotel-price">1박 2인 약 17~25만 원</div>
-          </div>
-          <ul class="hotel-list">
-            <li><b>추천 호텔:</b> <b>미쓰이 가든 호텔 우에노</b> / <b>소테츠 프레사 인 우에노 오카치마치</b> / <b>APA 호텔 게이세이 우에노역 앞</b></li>
-            <li><b>장점:</b> 게이세이 우에노역에서 <b>스카이라이너 41분 나리타 직행!</b> JR 야마노테선으로 하라주쿠·시부야·신주쿠·도쿄역 모두 환승 없음.</li>
-            <li><b>4일차 최강:</b> 체크아웃 후 아메요코 시장·돈키호테 쇼핑하고 바로 스카이라이너 탑승!</li>
-          </ul>
-        </article>
-
-        <article class="hotel-card">
-          <div>
-            <span class="badge onsen" style="margin-bottom:6px; display:inline-block;">하코네 1박 선택 시 (40만 원 이내)</span>
-            <h3>3. 하코네 프라이빗 온천 료칸</h3>
-            <div class="hotel-price">1박 2인 약 28.8~37.3만 원</div>
-          </div>
-          <ul class="hotel-list">
-            <li><b>객실 전용 온천:</b> <b>하코네 모리 노 사토</b> (37.3만 원, 조식 무료 · 공용탕 없이 객실 전용 온천!)</li>
-            <li><b>실내·노천 대절탕:</b> <b>후지 하코네 게스트 하우스</b> (28.8만 원 · 신주쿠 고속버스 직통)</li>
-            <li><b>꿀팁:</b> 하코네 당일치기로 다녀오면 숙소 이동 없이 아사쿠사/우에노 3박 연박으로 훨씬 편합니다!</li>
+            <li><b>추천 호텔:</b> <b>미쓰이 가든 호텔 우에노</b> / <b>소테츠 프레사 인 우에노 오카치마치</b> / <b>오야도 노노 아사쿠사</b>(온천 대욕장)</li>
+            <li><b>선정 이유:</b> 3일차 아사쿠사(5분)·도쿄타워 이동이 편하고, 4일차 아메요코 쇼핑 후 <b>게이세이 우에노역 스카이라이너 41분</b> 만에 나리타 공항 직행!</li>
           </ul>
         </article>
       </div>
@@ -527,16 +504,16 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>주요 관광지 · 먹거리 도감 (사진·상세 보기)</h2>
+          <h2>주요 관광지 · 숙소 · 먹거리 도감 (사진·상세)</h2>
           <p>사진이나 ‘상세’ 버튼을 누르면 실제 여행지 사진과 초행자 꿀팁을 바로 확인할 수 있습니다.</p>
         </div>
       </div>
 
       <div class="filter-row" role="group" aria-label="관광지 카테고리 필터">
         <button class="filter-btn active" data-cat="all">전체 보기</button>
-        <button class="filter-btn" data-cat="day1">1일차 아사쿠사</button>
-        <button class="filter-btn" data-cat="day2">2일차 시부야·신주쿠</button>
-        <button class="filter-btn" data-cat="day3">3일차 디즈니/하코네</button>
+        <button class="filter-btn" data-cat="day1">1일차 시부야·신주쿠</button>
+        <button class="filter-btn" data-cat="day2">2일차 하코네·만텐노호시</button>
+        <button class="filter-btn" data-cat="day3">3일차 아사쿠사·시내야경</button>
         <button class="filter-btn" data-cat="day4">4일차 쇼핑·귀국</button>
       </div>
 
@@ -544,57 +521,44 @@
     </div>
   </section>
 
-  <!-- Section 4: Full Budget Breakdown -->
+  <!-- Section 4: Budget -->
   <section class="section" id="budget" style="background: var(--bg-surface); border-top: 1px solid var(--border-hairline);">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>도쿄 3박 4일 전체 예상 금액 (1인 기준 · 2인 1실)</h2>
-          <p>3일차 선택(디즈니랜드 vs 하코네 당일치기)에 따른 1인 총 예산을 항목별로 정리했습니다. (환율 100엔 = 930원 기준)</p>
+          <h2>최종 확정 코스 전체 예상 금액 (1인 기준 · 2인 1실)</h2>
+          <p>환율 100엔 = 930원 기준, 항공·숙박 3박·하코네 프리패스·공항특급·식비·입장료까지 모두 합산했습니다.</p>
         </div>
       </div>
 
-      <div class="budget-grid">
-        <div class="panel">
-          <h3>🏰 3일차: 도쿄 디즈니랜드 선택 시</h3>
-          <p class="panel-sub">아사쿠사/우에노 3박 연박 + 디즈니 1데이 패스포트(11,900엔)</p>
-          <ul class="cost-rows">
-            <li><span class="cost-label">왕복 항공권 (RF392+RF323, 위탁 15kg·카드할인)</span><span class="cost-amount">530,000원</span></li>
-            <li><span class="cost-label">숙박 3박 (아사쿠사/우에노 2인 1실, 1인 분담)</span><span class="cost-amount">330,000원</span></li>
-            <li><span class="cost-label">교통비 (공항 스카이라이너 왕복 + 시내·디즈니 전철)</span><span class="cost-amount">72,000원 (약 7,700엔)</span></li>
-            <li><span class="cost-label">입장료 (시부야스카이 2,500 + 디즈니 11,900 + 배 1,000엔)</span><span class="cost-amount">143,000원 (15,400엔)</span></li>
-            <li><span class="cost-label">식비 · 카페 · 간식 (4일, 1일 약 7만 원)</span><span class="cost-amount">280,000원 (약 30,000엔)</span></li>
-            <li><span class="cost-label">1인 예상 합계 (쇼핑 제외)</span><span class="cost-amount" style="color:var(--accent-sea); font-size:1.08rem;">약 135만 5천 원</span></li>
-          </ul>
-        </div>
-
-        <div class="panel">
-          <h3>♨️ 3일차: 하코네 온천 당일치기 선택 시</h3>
-          <p class="panel-sub">아사쿠사/우에노 3박 연박 + 하코네 프리패스 + 당일 노천온천(하코네 유료)</p>
-          <ul class="cost-rows">
-            <li><span class="cost-label">왕복 항공권 (RF392+RF323, 위탁 15kg·카드할인)</span><span class="cost-amount">530,000원</span></li>
-            <li><span class="cost-label">숙박 3박 (아사쿠사/우에노 2인 1실, 1인 분담)</span><span class="cost-amount">330,000원</span></li>
-            <li><span class="cost-label">교통비 (공항 왕복 + 시내 + 하코네 프리패스 7,100 + 로망스카)</span><span class="cost-amount">145,000원 (약 15,600엔)</span></li>
-            <li><span class="cost-label">입장료·온천 (시부야스카이 2,500 + 하코네 유료 1,700 + 배 1,000엔)</span><span class="cost-amount">48,000원 (5,200엔)</span></li>
-            <li><span class="cost-label">식비 · 카페 · 간식 (4일, 1일 약 7만 원)</span><span class="cost-amount">280,000원 (약 30,000엔)</span></li>
-            <li><span class="cost-label">1인 예상 합계 (하코네 료칸 1박 시 +10~15만 원)</span><span class="cost-amount" style="color:var(--accent-onsen); font-size:1.08rem;">약 133만 3천 원</span></li>
-          </ul>
-        </div>
+      <div class="panel">
+        <h3>항목별 1인 예상 지출 명세</h3>
+        <p class="panel-sub">쇼핑·기념품 예산(1인 15~30만 원)은 개인 취향에 따라 별도로 준비하세요.</p>
+        <ul class="cost-rows">
+          <li><span class="cost-label">왕복 항공권 (에어로케이 RF392+RF323, 위탁 15kg · 네이버 카드할인)</span><span class="cost-amount">530,000원</span></li>
+          <li><span class="cost-label">숙박 3박 (신주쿠 1박 + 하코네 만텐노 호시 1박 + 우에노 1박, 1인 분담)</span><span class="cost-amount">390,000원</span></li>
+          <li><span class="cost-label">공항 철도 왕복 (N'EX 3,250엔 + 스카이라이너 온라인 2,310엔)</span><span class="cost-amount">52,000원 (5,560엔)</span></li>
+          <li><span class="cost-label">하코네 프리패스 2일권 (7,100엔) + 로망스카 왕복 (2,400엔, 선택)</span><span class="cost-amount">88,000원 (9,500엔)</span></li>
+          <li><span class="cost-label">도쿄 시내 전철 · 지하철 (3일 실비, 약 2,000엔)</span><span class="cost-amount">19,000원 (2,000엔)</span></li>
+          <li><span class="cost-label">입장료 (시부야 스카이 2,500엔 · 아사쿠사 무료전망대 0엔 · 도쿄타워 야경 0엔)</span><span class="cost-amount">23,000원 (2,500엔)</span></li>
+          <li><span class="cost-label">식비 · 카페 · 간식 (4일, 1일 약 7~8만 원)</span><span class="cost-amount">300,000원 (약 32,000엔)</span></li>
+          <li><span class="cost-label">1인 예상 총액 (쇼핑 제외)</span><span class="cost-amount" style="color:var(--accent-sea); font-size:1.12rem;">약 140만 2천 원</span></li>
+        </ul>
       </div>
 
       <div class="total-budget">
         <div>
           <h4>2인 여행 전체 예상 총액 (쇼핑비 별도)</h4>
-          <p>아사쿠사·우에노 3박 연박 기준이며, 쇼핑·기념품 예산(1인 15~30만 원)은 별도로 준비하세요.</p>
+          <p>로망스카 대신 일반 급행열차 이용 시 1인당 2.2만 원 추가 절약 가능합니다.</p>
         </div>
         <div class="total-numbers">
           <div class="total-num-block">
-            <span>디즈니랜드 코스 (2인 총액)</span>
-            <strong>약 271만 원</strong>
+            <span>1인 기준 합계</span>
+            <strong>약 140만 원</strong>
           </div>
           <div class="total-num-block">
-            <span>하코네 당일 온천 (2인 총액)</span>
-            <strong>약 267만 원</strong>
+            <span>2인 합계</span>
+            <strong>약 280만 원</strong>
           </div>
         </div>
       </div>
@@ -603,208 +567,174 @@
 
   <footer>
     <div class="container">
-      ※ 항공편(에어로케이 RF392/RF323), 전철 요금, 디즈니랜드 12/31 요금(11,900엔), 아사쿠사 무료 전망대(연중무휴) 등은 2026~2027 동계 기준입니다.<br />
-      스미다강 수상버스는 12/29~1/1 일부 노선 휴항 가능성이 있으니 출발 전 도쿄 크루즈 공식 사이트에서 운항 여부를 꼭 확인하세요.
+      ※ 시부야 스카이(12/29 방문 → 12/15 00:00 오픈, 여권 원본 필수)와 하코네 로프웨이 동절기 마감(16:15)을 꼭 기억해 주세요.<br />
+      출발 전 항공사 및 각 시설 공식 홈페이지에서 최종 운행·영업시간을 재확인하시기 바랍니다.
     </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const DAY_META = {
-      1: { title: '1일차 · 12/29(화) 도착: 아사쿠사 → 무료 전망대 · 스카이트리 · 배', sub: '나리타 직행 도착 후 아사쿠사 핵심 코스 도보+수상버스 정복', color: '#d97706' },
-      2: { title: '2일차 · 12/30(수) 노는 날 1: 하라주쿠 → 시부야 노을 → 신주쿠', sub: '도쿄 서부 황금 루트! 시부야 스카이 일몰·야경 필수', color: '#1e5288' },
-      3: { title: '3일차 · 12/31(목) 도쿄 디즈니랜드 풀데이 (09:00~21:00)', sub: '연말 정상 영업! 사전 예매 티켓 + DPA로 인기 기구 정복', color: '#287a5e' },
-      4: { title: '4일차 · 01/01(금) 떠나는 날: 쇼핑 → 면세 키오스크 → 귀국', sub: '우에노 아메요코·도쿄역 쇼핑 후 스카이라이너 41분 직행 귀국', color: '#c4382b' }
+      1: { title: '1일차 · 12/29(화) 나리타 도착 → 시부야 · 시부야 스카이 → 저녁 시내', sub: '시부야 쇼핑 + 16:35 노을 야경 + 신주쿠 야키토리 1박', color: '#1e5288' },
+      2: { title: '2일차 · 12/30(수) 하코네 프리패스 일주 & 만텐노 호시 1박', sub: '오히라다이역 도보 2분 짐 보관 → 오와쿠다니 → 해적선 → 무료 가족탕', color: '#287a5e' },
+      3: { title: '3일차 · 12/31(목) 아사쿠사 · 무료 전망대 · 스카이트리 & 도쿄타워 야경', sub: '하코네 복귀 → 아사쿠사 핵심 코스 → 롯폰기·도쿄타워 오미소카', color: '#d97706' },
+      4: { title: '4일차 · 01/01(금) 우에노·도쿄역 쇼핑 → 면세 키오스크 → 귀국', sub: '1/1 정상 영업 쇼핑 후 스카이라이너 41분 직행 귀국', color: '#c4382b' }
     };
 
-    const BASE_DAYS_1_2 = [
-      // DAY 1 (도착: 아사쿠사 → 무료 전망대 · 스카이트리 · 배)
+    const ITINERARY = [
+      // DAY 1: 첫날 시부야, 시부야 스카이, 저녁 시내
       {
         id: 'd1-1', day: 1, order: 1,
-        time: '09:35', duration: '도착·이동 1h 30m', cost: '1,380~2,580엔',
-        title: '나리타 공항 (NRT) 도착 → 아사쿠사/우에노 호텔 짐 보관',
+        time: '09:35', duration: '도착·이동 1h 30m', cost: '3,250엔',
+        title: '나리타 공항 (NRT) 도착 → 신주쿠 호텔 짐 보관',
         badge: { text: '도착', cls: 'move' },
-        desc: '청주 07:25 출발(RF392) → 09:35 나리타 제3터미널 도착.<br />입국심사 후 아사쿠사 또는 우에노 호텔로 직행해 캐리어를 맡깁니다.',
-        transit: '① 제3터미널 도착 후 무료 셔틀(5분) 또는 도보(12분)로 <b>제2터미널 지하 철도역</b> 이동<br />② <b>(아사쿠사 숙소)</b> 게이세이 <b>스카이액세스 특급(주황색, 하네다/니시마고메 행)</b> 탑승 → 환승 없이 <b>아사쿠사역 55분 직행 (1,380엔)</b>!<br />③ <b>(우에노 숙소)</b> 게이세이 <b>스카이라이너</b> 탑승 → <b>게이세이 우에노역 41분 직행 (온라인 2,310엔)</b><br />④ 호텔 프런트에 캐리어 맡기고 두 손 가볍게 아사쿠사 출발!',
+        desc: '청주 07:25 출발(RF392) → 09:35 나리타 제3터미널 도착.<br />입국심사 후 신주쿠(또는 시부야) 1박 숙소로 직행해 캐리어를 맡깁니다.',
+        transit: '① 제3터미널 도착 → 무료 셔틀(5분) 또는 도보(12분)로 <b>제2터미널 지하 JR역</b> 이동<br />② <b>나리타 익스프레스(N\'EX)</b> 탑승 → 환승 없이 <b>신주쿠역(또는 시부야역) 80분 직행 (3,250엔)</b><br />③ <b>(가성비 대안)</b> 스카이라이너(닛포리역 36분, 2,310엔) → JR 야마노테선 환승 신주쿠(20분, 210엔)<br />④ 호텔 프런트에 캐리어 맡기고 바로 시부야로 출발!',
         lat: 35.7720, lng: 140.3929
       },
       {
         id: 'd1-2', day: 1, order: 2,
-        time: '12:00', duration: '2시간 30분', cost: '점심 약 2,000엔',
-        title: '아사쿠사 센소지 · 나카미세 거리 & 점심',
-        badge: { text: '아사쿠사', cls: 'spot' },
-        desc: '거대한 붉은 제등 카미나리몬 인증샷 → 나카미세 거리 간식(메론빵·말차 아이스크림·멘치카츠) → 센소지 본당 참배.<br />점심은 아사쿠사 명물 텐동(튀김덮밥) 또는 규카츠·몬자야키 추천!',
-        transit: '① 아사쿠사역 <b>1번 출구</b> 나오면 바로 앞이 카미나리몬(도보 1분)<br />② 우에노역 출발 시: <b>긴자선(주황색 G)</b> 아사쿠사 방면 3정거장 (5분, 180엔)<br />③ 카미나리몬 → 나카미세 거리 직진 → 센소지 본당까지 도보 왕복 1시간 30분',
-        lat: 35.7148, lng: 139.7967
+        time: '12:30', duration: '3시간 20분', cost: '점심 약 2,200엔',
+        title: '시부야 점심 · 스크램블 교차로 · 파르코 & 미야시타 파크',
+        badge: { text: '시부야', cls: 'spot' },
+        desc: '시부야 규카츠(모토무라)·츠케멘·회전초밥으로 첫 점심!<br />시부야 스크램블 교차로, 파르코 6층(닌텐도·포켓몬·점프샵), 미야시타 파크·하라주쿠 캣스트리트까지 여유롭게 구경합니다.',
+        transit: '① 신주쿠역 출발 시: JR <b>야마노테선(초록색 JY)</b> 시부야 방면 3정거장 → <b>시부야역</b> 하차 (7분, 170엔)<br />② <b>하치코 출구(Hachiko Exit)</b>로 나오면 바로 눈앞이 스크램블 교차로!',
+        lat: 35.6595, lng: 139.7004
       },
       {
         id: 'd1-3', day: 1, order: 3,
-        time: '14:40', duration: '50분', cost: '무료',
-        title: '아사쿠사 문화관광센터 8층 무료 전망대',
-        badge: { text: '무료전망대', cls: 'alert' },
-        desc: '카미나리몬 바로 맞은편! 건축가 쿠마 켄고가 설계한 건물 8층 테라스에서<br />센소지·나카미세 거리와 스미다강 너머 도쿄 스카이트리를 <b>무료</b>로 한눈에 내려다봅니다. (연중무휴 09:00~22:00)',
-        transit: '① 카미나리몬 바로 앞 횡단보도 건너 도보 1분<br />② 엘리베이터 타고 <b>8층 전망 테라스</b> 직행 (입장료 무료 · 화장실·휴식 공간 쾌적!)',
-        lat: 35.7107, lng: 139.7967
-      },
-      {
-        id: 'd1-4', day: 1, order: 4,
-        time: '15:40', duration: '3시간', cost: '배 1,000~2,000엔',
-        title: '스미다강 수상버스(배) & 도쿄 스카이트리 · 소라마치 야경',
-        badge: { text: '배·스카이트리', cls: 'spot' },
-        desc: '① <b>수상버스(도쿄 크루즈):</b> 아사쿠사 선착장에서 미래형 배(호타루나·히미코) 타고 스미다강 유람(히노데 1,000엔 / 오다이바 2,000엔).<br />② <b>스카이트리·소라마치:</b> 아사쿠사에서 스미다 리버워크 다리 건너 도보 15분! 저녁 식사 & 야경 쇼핑.<br />*(※ 12/29~1/1 수상버스 일부 휴항 시 스미다 리버워크 산책 + 스카이트리 전망대로 대체!)*',
-        transit: '① 아사쿠사 문화관광센터에서 아즈마바시 다리 옆 <b>아사쿠사 수상버스 선착장</b> 도보 3분<br />② 스카이트리 이동 시: 아사쿠사역 → <b>도부 스카이트리선 1정거장(3분, 160엔)</b> 또는 스미다 리버워크 도보 15분<br />③ 스카이트리 소라마치 6~7층 식당가에서 저녁 후 호텔 복귀 (아사쿠사 도보 15분 / 우에노 지하철 15분)',
-        lat: 35.7101, lng: 139.8107
-      },
-
-      // DAY 2 (노는 날 1: 하라주쿠 → 시부야 노을 → 신주쿠)
-      {
-        id: 'd2-1', day: 2, order: 1,
-        time: '10:00', duration: '3시간 30분', cost: '교통 210엔',
-        title: '하라주쿠 (메이지신궁 · 다케시타 거리 · 오모테산도)',
-        badge: { text: '노는날1', cls: 'spot' },
-        desc: '도심 속 울창한 숲길 메이지신궁 산책(12/30은 1/1과 달리 한적!) → 다케시타 거리 크레페 → 오모테산도·캣스트리트 편집숍 쇼핑.<br />점심은 하라주쿠 규카츠(모토무라) 또는 오모테산도 돈카츠·라멘 추천!',
-        transit: '① <b>(우에노 출발)</b> JR <b>야마노테선(초록색 JY)</b> 내선(신주쿠·시부야 방면) → <b>하라주쿠역</b> 하차 (26분, 210엔)<br />② <b>(아사쿠사 출발)</b> 긴자선(주황색 G) → 오모테산도역 하차 (32분, 250엔)<br />③ 하라주쿠역 <b>오모테산도 출구</b> 오른쪽이 메이지신궁, 정면이 다케시타·오모테산도!',
-        lat: 35.6702, lng: 139.7027
-      },
-      {
-        id: 'd2-2', day: 2, order: 2,
-        time: '14:30', duration: '3시간 30분', cost: '스카이 2,500엔',
-        title: '시부야 노을 · 시부야 스카이 (SHIBUYA SKY) & 스크램블',
-        badge: { text: '노을필수', cls: 'alert' },
-        desc: '12/30 겨울 일몰 시각은 약 16:35! <b>16:00~16:20 입장권</b>을 <b>14일 전 자정(12/16 00:00)</b>에 예매하면 낮→붉은 노을→360도 도쿄 야경을 한 번에 봅니다.<br />※ 2026.11.19부터 해외 예매자는 <b>일행 전원 여권 원본 제시</b>가 필수입니다! 입장 전 파르코·스크램블 구경.',
-        transit: '① 오모테산도·캣스트리트에서 남쪽으로 <b>도보 15분 직진</b>하면 시부야 도착! (또는 하라주쿠→시부야 JR 1정거장 2분, 150엔)<br />② 시부야역 직결 <b>시부야 스크램블 스퀘어 14층</b>에서 시부야 스카이 입장<br />③ 모자·목도리·가방은 옥상 반입 금지라 14층 코인락커(100엔, 반환됨)에 보관 필수!',
+        time: '16:00', duration: '2시간', cost: '2,500엔 (사전예약)',
+        title: '시부야 스카이 (SHIBUYA SKY) 일몰 & 360도 도쿄 야경',
+        badge: { text: '12/15 0시 오픈!', cls: 'alert' },
+        desc: '12/29 겨울 일몰 시각은 약 16:35! <b>16:00~16:20 타임</b>을 <b>12월 15일(화) 00:00</b>에 예매하면 낮→노을→야경을 한 번에 봅니다.<br />※ 2026.11.19부터 해외 예매자는 <b>일행 전원 여권 원본 제시</b> 필수!',
+        transit: '① 시부야역 직결 <b>시부야 스크램블 스퀘어 14층</b> 전용 엘리베이터로 입장<br />② 모자·목도리·가방은 옥상 반입 불가 → 14층 코인락커(100엔, 반환됨)에 보관 후 올라가세요!',
         lat: 35.6584, lng: 139.7022
       },
       {
-        id: 'd2-3', day: 2, order: 3,
+        id: 'd1-4', day: 1, order: 4,
         time: '18:30', duration: '3시간', cost: '저녁 약 3,500엔',
-        title: '신주쿠 (오모이데요코초 야키토리 · 가부키초 · 돈키호테)',
-        badge: { text: '야경·미식', cls: 'food' },
-        desc: '화려한 3D 고양이 전광판 & 가부키초 고질라 헤드 구경!<br />옛 일본 감성 골목 <b>오모이데요코초</b>에서 야키토리(닭꼬치)·생맥주 저녁 후, 신주쿠 돈키호테·드럭스토어 쇼핑.',
-        transit: '① 시부야역 → JR <b>야마노테선(초록색 JY)</b> 3정거장 → <b>신주쿠역</b> 하차 (7분, 170엔)<br />② 서쪽 출구 도보 3분 오모이데요코초 / 동쪽 출구 도보 5분 3D 고양이·가부키초<br />③ 숙소 복귀: 신주쿠역 → JR 야마노테선 우에노(24분) 또는 도에이 신주쿠선·아사쿠사선 아사쿠사(30분)',
+        title: '저녁 시내 (신주쿠 오모이데요코초 · 가부키초 · 돈키호테)',
+        badge: { text: '저녁시내', cls: 'food' },
+        desc: '신주쿠 3D 고양이 전광판 & 가부키초 고질라 헤드 야경 구경.<br />옛 일본 감성 골목 <b>오모이데요코초</b>에서 야키토리·생맥주 저녁 후 돈키호테·드럭스토어 구경 & 1박 휴식.',
+        transit: '① 시부야역 → JR 야마노테선 3정거장 → <b>신주쿠역</b> 하차 (7분, 170엔)<br />② 서쪽 출구 도보 3분 오모이데요코초 (현금 소액 준비 추천!)<br />③ <b>★꿀팁:</b> 내일 하코네 갈 때 큰 캐리어는 신주쿠 호텔 프런트에서 3박차 우에노 호텔로 택배(약 2,000엔) 발송 신청해 두세요!',
         lat: 35.6930, lng: 139.6995
-      }
-    ];
+      },
 
-    const DAY3_DISNEY = [
+      // DAY 2: 둘째날 하코네 (만텐노 호시 호텔) 숙소 및 하코네 프리패스 여행
       {
-        id: 'd3-1', day: 3, order: 1,
-        time: '08:00', duration: '이동 45분', cost: '교통 약 420엔',
-        title: '호텔 출발 → JR 마이하마역(도쿄 디즈니랜드) 오픈런',
-        badge: { text: '디즈니이동', cls: 'move' },
-        desc: '12/31은 연말 성수기라 <b>08:15~08:30 보안검색 줄</b>에 서는 것이 유리합니다!<br />반드시 <b>도쿄 디즈니리조트 앱</b>을 미리 설치하고 사전 구매한 티켓 QR을 등록해 두세요.',
-        transit: '① <b>(우에노 출발)</b> JR 야마노테선 → 도쿄역 하차(8분) → 지하 <b>JR 게이요선(빨간색 JE)</b> 환승(환승 도보 10분!) → <b>마이하마(舞浜)역</b> 하차 (16분, 총 410엔)<br />② <b>(아사쿠사 출발)</b> 아사쿠사선 → 히가시긴자/핫초보리 환승 → JR 게이요선 마이하마역 (45분, 450엔)<br />③ 마이하마역 남쪽 출구 나와 오른쪽 도보 5분이면 디즈니랜드 정문!',
-        lat: 35.6329, lng: 139.8804
+        id: 'd2-1', day: 2, order: 1,
+        time: '08:00', duration: '이동 1h 50m', cost: '패스 7,100+특급 1,200엔',
+        title: '신주쿠 출발 → 오히라다이역 ‘만텐노 호시’ 짐 먼저 보관!',
+        badge: { text: '하코네프리패스', cls: 'move' },
+        desc: '<b>오다큐 신주쿠역 서쪽 출구 1층</b>에서 <b>하코네 프리패스 2일권(7,100엔)</b> 구매 후 출발!<br />만텐노 호시는 등산전차 <b>오히라다이역 도보 1~3분</b>이라 짐을 먼저 맡기고 하코네 일주를 시작하면 동선이 완벽합니다.',
+        transit: '① 신주쿠역 08:00 <b>특급 로망스카</b> 탑승(85분, 특급권 1,200엔 별도) → <b>하코네유모토역</b> 하차<br />② 바로 맞은편 플랫폼에서 <b>하코네 등산전차(고라 행)</b> 탑승 → <b>오히라다이(大平台)역</b> 하차 (15분, 프리패스 무료)<br />③ 오히라다이역 나와 <b>도보 1~3분</b> → <b>만텐노 호시(満天の星)</b> 프런트에 짐 보관!',
+        lat: 35.2369, lng: 139.0757
       },
       {
-        id: 'd3-2', day: 3, order: 2,
-        time: '09:00', duration: '6시간', cost: '티켓 11,900엔',
-        title: '도쿄 디즈니랜드 오전·오후 (미녀와 야수 · 베이맥스 · 퍼레이드)',
-        badge: { text: '12/31 정상', cls: 'spot' },
-        desc: '입장하자마자 앱에서 <b>미녀와 야수(DPA 2,000엔)</b> 또는 <b>베이맥스(DPA 1,500엔)</b> 우선탑승권 구매!<br />스플래시 마운틴, 푸의 허니헌트, 빅 썬더 마운틴 + 오후 디즈니 하모니 인 컬러 퍼레이드 관람.',
-        transit: '① 입장 직후 앱으로 DPA(유료 우선탑승) + 40주년 프라이오리티 패스/스탠바이 패스 확인<br />② 점심은 11:30 이전이나 14:00 이후에 앱 <b>모바일 오더</b>로 주문하면 대기 0분!',
-        lat: 35.6348, lng: 139.8794
-      },
-      {
-        id: 'd3-3', day: 3, order: 3,
-        time: '17:30', duration: '3시간 30분', cost: '저녁 약 2,500엔',
-        title: '일렉트리컬 퍼레이드 · 성 프로젝션 쇼 & 호텔 복귀',
-        badge: { text: '야간하이라이트', cls: 'alert' },
-        desc: '디즈니랜드의 꽃인 야간 <b>일렉트리컬 퍼레이드 드림라이츠</b>와 신데렐라성 나이트 쇼(Reach for the Stars)!<br />21:00 폐장 전 20:30경 출발하면 전철 혼잡을 피하고 호텔 근처에서 연말 토시코시 소바로 마무리할 수 있습니다.',
-        transit: '① 마이하마역 → JR 게이요선 → 도쿄역 환승 → 우에노/아사쿠사 호텔 복귀 (약 45분)<br />② 12/31 밤 늦게는 식당이 닫으므로 <b>편의점 야식·컵소바</b>를 미리 사두면 꿀맛!',
-        lat: 35.6329, lng: 139.8804
-      }
-    ];
-
-    const DAY3_HAKONE = [
-      {
-        id: 'd3-h1', day: 3, order: 1,
-        time: '07:30', duration: '이동 2시간', cost: '패스 7,100+특급 1,200엔',
-        title: '아침 8시 전 출발! 신주쿠 로망스카 → 하코네유모토역',
-        badge: { text: '8시전 출발', cls: 'alert' },
-        desc: '하코네 로프웨이는 겨울 16:15에 마감하므로 <b>신주쿠 07:30~08:00 출발</b>이 절대 핵심입니다!<br />오다큐 신주쿠역에서 <b>하코네 프리패스 2일권(7,100엔)</b>을 구매하면 하코네 모든 교통이 무제한.',
-        transit: '① 호텔 07:00 출발 → 신주쿠역 이동 (우에노·아사쿠사에서 25~30분)<br />② <b>오다큐 신주쿠역 서쪽 출구 1층</b> → <b>특급 로망스카</b> 탑승 (85분 직행, 특급권 1,200엔 별도)<br />③ <b>하코네유모토역</b> 하차 후 바로 맞은편 플랫폼에서 <b>하코네 등산전차(고라 행)</b> 환승!',
-        lat: 35.2334, lng: 139.1039
-      },
-      {
-        id: 'd3-h2', day: 3, order: 2,
-        time: '10:40', duration: '3시간 30분', cost: '프리패스 포함',
-        title: '오와쿠다니(로프웨이) → 아시노코 해적선 → 하코네 신사',
-        badge: { text: '후지산·호수', cls: 'spot' },
-        desc: '하코네 황금 순환 코스! 등산전차(40분) → 케이블카(10분) → 로프웨이(8분)로 <b>오와쿠다니</b> 화산 계곡 & 검은 달걀!<br />로프웨이 하산 후 <b>붉은 해적선</b>(25분)으로 아시노코 호수를 건너 <b>하코네 신사 수상 도리이</b>까지 관람합니다.',
-        transit: '① 전 구간(등산전차·케이블카·로프웨이·해적선·버스) <b>하코네 프리패스 제시만으로 무제한 무료!</b><br />② 점심은 오와쿠다니 카레 또는 모토하코네항 소바 맛집 추천 (약 1,800엔)',
+        id: 'd2-2', day: 2, order: 2,
+        time: '10:30', duration: '2시간 30분', cost: '프리패스 무료',
+        title: '고라 → 하코네 케이블카 → 로프웨이 & 오와쿠다니 화산 계곡',
+        badge: { text: '16:15 마감', cls: 'spot' },
+        desc: '하코네 프리패스의 하이라이트! 등산전차·케이블카·로프웨이를 차례로 갈아타며 올라갑니다.<br />화산 유황 연기가 피어오르는 <b>오와쿠다니</b>에서 명물 ‘검은 달걀(쿠로타마고)’과 설산 후지산 절경 감상! (점심: 오와쿠다니 카레)',
+        transit: '① <b>오히라다이역</b> → 하코네 등산전차(25분) → <b>고라(強羅)역</b> 하차<br />② 고라역 → <b>하코네 등산 케이블카</b>(10분) → <b>소운잔역</b> 하차<br />③ 소운잔역 → <b>하코네 로프웨이</b>(8분) → <b>오와쿠다니역</b> 도착 (전 구간 프리패스 제시만으로 무료!)',
         lat: 35.2442, lng: 139.0195
       },
       {
-        id: 'd3-h3', day: 3, order: 3,
-        time: '15:00', duration: '2시간 30분', cost: '온천 1,700엔',
-        title: '하코네 숲속 노천온천 (하코네 유료) → 도쿄 복귀',
-        badge: { text: '당일 온천', cls: 'onsen' },
-        desc: '하코네유모토역에서 무료 셔틀 3분 거리의 숲속 노천탕 <b>하코네 유료(箱根湯寮)</b>에서 겨울 온천 힐링!<br />*(프라이빗 가족탕 1시간 대여도 가능 · 또는 하코네 료칸 1박으로 변경 가능)*',
-        transit: '① 모토하코네항 → <b>하코네 등산버스(H노선)</b> → 하코네유모토역 (35분, 프리패스 무료)<br />② 역 앞 무료 셔틀(3분)로 하코네 유료 이동 → 온천 후 17:30~18:00 오다큐선 타고 신주쿠 복귀 (약 90분)<br />③ 신주쿠 → 아사쿠사/우에노 호텔 복귀 후 연말 토시코시 소바 저녁',
-        lat: 35.2289, lng: 139.0985
-      }
-    ];
+        id: 'd2-3', day: 2, order: 3,
+        time: '13:30', duration: '2시간 15분', cost: '프리패스 무료',
+        title: '아시노코 호수 해적선 & 하코네 신사 (수상 도리이)',
+        badge: { text: '핵심명소', cls: 'spot' },
+        desc: '로프웨이로 도겐다이항까지 내려가 <b>붉은 해적선</b>을 타고 겨울 호수를 가로지릅니다.<br />모토하코네항에 내려 호숫가 숲길 따라 <b>하코네 신사 주홍빛 수상 도리이</b>까지 관람!',
+        transit: '① 오와쿠다니 → 로프웨이(16분) → <b>도겐다이항</b> 하차<br />② <b>하코네 해적선</b>(25분, 프리패스 무료!) 탑승 → <b>모토하코네항</b> 하차<br />③ 호숫가 산책로 따라 도보 10분이면 하코네 신사 수상 도리이 도착!',
+        lat: 35.2048, lng: 139.0254
+      },
+      {
+        id: 'd2-4', day: 2, order: 4,
+        time: '16:00', duration: '2박차 료칸', cost: '무료 가족탕!',
+        title: '하코네 만텐노 호시 (満天の星) 체크인 & 프라이빗 온천',
+        badge: { text: '확정 숙소', cls: 'onsen' },
+        desc: '모토하코네항에서 등산버스로 숙소 바로 앞 정류장까지 한 번에 복귀!<br />만텐노 호시의 자랑인 <b>무료 전세(대절) 프라이빗 가족탕</b>에서 하루의 피로를 완벽하게 녹입니다.',
+        transit: '① 모토하코네항 → <b>하코네 등산버스(H노선, 하코네유모토·오다와라 행)</b> 탑승 (약 25분, 프리패스 무료!)<br />② <b>‘오히라다이(大平台)’ 버스 정류장</b> 하차 → <b>도보 1분</b>이면 바로 만텐노 호시 도착!<br />③ 체크인 후 프라이빗 가족탕 이용 시간 확인 & 저녁 식사·온천 힐링',
+        lat: 35.2369, lng: 139.0757
+      },
 
-    const BASE_DAY_4 = [
-      // DAY 4 (떠나는 날: 쇼핑 → 짐 부치기 전 면세 키오스크 → 귀국)
+      // DAY 3: 셋째날 아사쿠사 및 도쿄 시내 어딘가
+      {
+        id: 'd3-1', day: 3, order: 1,
+        time: '10:00', duration: '복귀 2시간', cost: '프리패스 이용',
+        title: '만텐노 호시 아침 온천 → 도쿄 우에노/아사쿠사 호텔 체크인',
+        badge: { text: '도쿄복귀', cls: 'move' },
+        desc: '아침 온천·조식 후 하코네유모토 상점가에서 갓 찐 온천만주를 맛보고 도쿄로 돌아옵니다.<br />3박차 <b>우에노 또는 아사쿠사 호텔</b>에 짐을 맡긴 뒤 가볍게 오후 일정을 시작합니다.',
+        transit: '① 오히라다이역 → 등산전차(15분) → 하코네유모토역 → 오다큐선(로망스카 또는 급행) → <b>신주쿠역</b> 복귀 (프리패스 2일권 포함!)<br />② 신주쿠역 → JR 야마노테선 <b>우에노역</b>(24분, 210엔) 또는 지하철 아사쿠사역 이동 후 짐 보관',
+        lat: 35.7141, lng: 139.7774
+      },
+      {
+        id: 'd3-2', day: 3, order: 2,
+        time: '13:00', duration: '3시간 30분', cost: '전망대 무료 / 점심 2,000엔',
+        title: '아사쿠사 센소지 · 무료 전망대(8F) & 도쿄 스카이트리',
+        badge: { text: '아사쿠사', cls: 'spot' },
+        desc: '① <b>아사쿠사 센소지 & 나카미세 거리:</b> 카미나리몬 인증샷 + 텐동·몬자야키 점심 + 메론빵.<br />② <b>아사쿠사 문화관광센터 8층 무료 전망대:</b> 카미나리몬 바로 맞은편! 연중무휴 무료로 센소지·스카이트리 전경 감상.<br />③ 스미다 리버워크 다리 건너 도보 15분 → <b>도쿄 스카이트리·소라마치</b> 구경!',
+        transit: '① 우에노역 출발 시: <b>긴자선(주황색 G)</b> 3정거장 → <b>아사쿠사역 1번 출구</b> (5분, 180엔)<br />② 센소지 → 맞은편 8층 무료 전망대(도보 1분) → 스미다 리버워크 건너 스카이트리(도보 15분)',
+        lat: 35.7148, lng: 139.7967
+      },
+      {
+        id: 'd3-3', day: 3, order: 3,
+        time: '17:30', duration: '3시간 30분', cost: '야경 무료 / 저녁 2,500엔',
+        title: '도쿄 시내 연말 야경: 도쿄타워(시바공원) & 롯폰기 일루미네이션',
+        badge: { text: '12/31 야경', cls: 'food' },
+        desc: '12월 31일 오미소카 밤의 하이라이트!<br />시바공원에서 올려다보는 클래식한 붉은 <b>도쿄타워</b> + <b>롯폰기 힐즈 케야키자카</b> 은빛 가로수길 일루미네이션.<br />저녁은 일본 연말 전통 음식 <b>토시코시 소바</b>! *(12/31 식당 조기 마감 주의 · 19:30 전 식사 추천)*',
+        transit: '① 아사쿠사역 → <b>도에이 아사쿠사선(분홍색 A)</b> → <b>다이몬(大門)역</b> 하차 도보 10분 (시바공원 도쿄타워 포토존, 220엔)<br />② 이어 <b>도에이 오에도선</b> 2정거장 → <b>롯폰기역</b> 하차 도보 5분 (케야키자카 육교 위 도쿄타워 앵글 최고!)<br />③ 밤 11시 넘어 체력이 남으면 아사쿠사 센소지 자정 새해맞이(하츠모데) 구경도 가능!',
+        lat: 35.6586, lng: 139.7454
+      },
+
+      // DAY 4: 넷째날 쇼핑 및 귀국
       {
         id: 'd4-1', day: 4, order: 1,
-        time: '09:30', duration: '4시간 30분', cost: '점심·쇼핑 별도',
+        time: '09:30', duration: '4시간 40분', cost: '점심·쇼핑 별도',
         title: '마지막 쇼핑 (우에노 아메요코 · 돈키호테 · 도쿄역) & 점심',
         badge: { text: '1/1 쇼핑', cls: 'food' },
-        desc: '1월 1일은 신주쿠·긴자 대형 백화점이 휴무하지만, <b>우에노 아메요코 시장 · 돈키호테 · 도쿄역(캐릭터 스트리트/기념품)</b>은 정상 영업합니다!<br />도쿄 바나나, 뉴욕 퍼펙트 치즈, 위스키, 드럭스토어 기념품을 한 번에 쇼핑하세요.',
-        transit: '① 호텔 체크아웃 후 캐리어는 <b>호텔 프런트</b> 또는 <b>게이세이 우에노역 코인락커</b>(700엔)에 보관<br />② 아사쿠사 센소지 신정 참배(선택) → 우에노 아메요코 시장·돈키호테 쇼핑<br />③ <b>★중요:</b> 14:30까지 캐리어에 면세품·액체류(100ml 초과 화장품·술 등)를 깔끔하게 정리해 넣으세요!',
+        desc: '1월 1일은 대형 백화점이 휴무하지만, <b>우에노 아메요코 시장 · 돈키호테 · 도쿄역(캐릭터 스트리트/기념품)</b>은 정상 영업!<br />도쿄 바나나, 뉴욕 퍼펙트 치즈, 프레스 버터샌드, 위스키, 드럭스토어 기념품을 한 번에 해결합니다.',
+        transit: '① 체크아웃 후 캐리어는 <b>호텔 프런트</b> 또는 <b>게이세이 우에노역 코인락커(700엔)</b>에 보관<br />② 우에노 아메요코·돈키호테 쇼핑 + 도쿄역(JR 야마노테선 8분, 170엔) 점심·기념품<br />③ <b>14:30까지</b> 면세 소모품(밀봉 봉투 개봉 금지!)과 100ml 초과 액체류를 위탁 캐리어에 깔끔하게 패킹!',
         lat: 35.7100, lng: 139.7745
       },
       {
         id: 'd4-2', day: 4, order: 2,
-        time: '15:00', duration: '이동 55분', cost: '2,310~2,580엔',
-        title: '게이세이 우에노역 → 스카이라이너(41분) 나리타 공항 이동',
+        time: '15:00', duration: '이동 55분', cost: '2,310엔 (온라인)',
+        title: '게이세이 우에노역 → 스카이라이너(41분) 나리타 공항 직행',
         badge: { text: '공항직행', cls: 'move' },
-        desc: '18:55 비행기 기준 <b>늦어도 15:10 스카이라이너</b>를 타면 16:00 전후 공항 도착으로 아주 여유롭습니다.',
-        transit: '① <b>(우에노 출발)</b> 게이세이 우에노역 → <b>스카이라이너</b> 탑승 → 공항 제2빌딩역 41분 직행 (온라인 예매 2,310엔)<br />② <b>(아사쿠사 출발)</b> 아사쿠사역 → <b>스카이액세스 특급(나리타공항 행)</b> 55분 직행 (1,380엔)<br />③ 제2터미널 도착 후 무료 셔틀(5분) 또는 도보(12분)로 <b>제3터미널(에어로케이)</b> 이동!',
+        desc: '18:55 비행기 기준 <b>15:00~15:20 스카이라이너</b>를 타면 16:00경 공항 도착으로 아주 여유롭습니다.',
+        transit: '① <b>게이세이 우에노역</b> → <b>스카이라이너</b> 탑승 → 공항 제2빌딩역 41분 직행 (온라인 예매 2,310엔)<br />② *(아사쿠사 숙소 시 아사쿠사역 스카이액세스 특급 55분 직행, 1,380엔)*<br />③ 제2터미널 도착 → 무료 셔틀(5분) 또는 도보(12분)로 <b>제3터미널(에어로케이)</b> 이동!',
         lat: 35.7126, lng: 139.7742
       },
       {
         id: 'd4-3', day: 4, order: 3,
-        time: '16:10', duration: '수속·출국', cost: '면세 확인 필수',
-        title: '짐 부치기 전 면세 체크 → 세관 면세 키오스크 → 18:55 청주 귀국',
-        badge: { text: '면세키오스크', cls: 'alert' },
-        desc: '<b>★ 귀국 공항 필수 순서 ★</b><br />① 면세로 산 화장품·액체류는 밀봉 봉투 그대로 <b>위탁 캐리어에 패킹</b> 후 에어로케이(RF323) 카운터에서 짐 부치기<br />② 보안검색 통과 후 출국장 <b>세관 면세 키오스크(Tax-Free 단말기)</b>에 여권 스캔 (면세 영수증 전자 신고 완료!)<br />③ 면세점 로이스·시로이코이비토 마지막 쇼핑 후 <b>18:55 출발 → 21:30 청주공항 도착!</b>',
-        transit: '① 에어로케이 제3터미널 체크인 마감: 출발 50분 전(18:05) — 16:30까지 수속 완료 권장<br />② 면세 구매 금액이 크거나 고가품(가방·시계 등)은 짐 부치기 전 세관 안내에 따라 현품 확인 후 위탁하세요.',
+        time: '16:10', duration: '수속·귀국', cost: '면세 키오스크 필수',
+        title: '짐 부치기 → 세관 면세 키오스크 스캔 → 18:55 청주 귀국',
+        badge: { text: '면세·귀국', cls: 'alert' },
+        desc: '<b>★ 귀국 공항 필수 순서 ★</b><br />① 면세 화장품·액체류는 밀봉 봉투 그대로 <b>위탁 캐리어(15kg)</b>에 넣어 에어로케이(RF323) 카운터에서 짐 부치기<br />② 보안검색 후 출국장 <b>세관 면세 키오스크(Tax-Free 단말기)</b>에 여권 스캔!<br />③ 면세점 로이스·시로이코이비토 마지막 쇼핑 후 <b>18:55 출발 → 21:30 청주공항 도착!</b>',
+        transit: '① 에어로케이 제3터미널 체크인 마감: 출발 50분 전(18:05) — 16:30까지 수속 완료 권장<br />② 고가 면세품(가방·시계 등)은 짐 부치기 전 세관 안내에 따라 현품 확인 후 위탁하세요.',
         lat: 35.7720, lng: 140.3929
       }
     ];
 
-    let day3Option = 'disney'; // 'disney' | 'hakone'
-    let currentDay = 'all';
-    let selectedItemId = null;
-
-    function getItinerary() {
-      const d3 = day3Option === 'disney' ? DAY3_DISNEY : DAY3_HAKONE;
-      return [...BASE_DAYS_1_2, ...d3, ...BASE_DAY_4];
-    }
-
-    // Expose ITINERARY dynamically for spot-modal.js
-    window.ITINERARY = getItinerary();
+    window.ITINERARY = ITINERARY;
 
     const SPOTS_LIST = [
-      { name: '아사쿠사 센소지 & 나카미세 거리', area: '1일차 · 아사쿠사', cat: 'day1', desc: '카미나리몬 대제등과 전통 먹거리 거리.<br />나리타공항에서 직행으로 닿는 첫 번째 핵심 명소.', fee: '무료', itemId: 'd1-2' },
-      { name: '아사쿠사 문화관광센터 8층 무료 전망대', area: '1일차 · 아사쿠사', cat: 'day1', desc: '연중무휴 무료 개방! 센소지와 도쿄 스카이트리를<br />한눈에 담는 최고의 가성비 포토 스팟.', fee: '무료', itemId: 'd1-3' },
-      { name: '스미다강 수상버스 & 도쿄 스카이트리', area: '1일차 · 스미다', cat: 'day1', desc: '미래형 크루즈 배 탑승과 634m 스카이트리 야경.<br />소라마치 식당가·쇼핑몰까지 한 번에!', fee: '배 1,000~2,000엔', itemId: 'd1-4' },
-      { name: '하라주쿠 · 메이지신궁 · 오모테산도', area: '2일차 · 하라주쿠', cat: 'day2', desc: '도심 속 울창한 숲길 신사와 트렌디 편집숍 거리.<br />오모테산도에서 시부야까지 도보 15분 연결.', fee: '무료', itemId: 'd2-1' },
-      { name: '시부야 스카이 (SHIBUYA SKY) 노을', area: '2일차 · 시부야', cat: 'day2', desc: '229m 오픈에어 옥상에서 보는 붉은 노을과 도쿄 야경.<br />14일 전 00:00 오픈(12/16 자정) · 입장 시 여권 원본 필수!', fee: '성인 2,500엔', itemId: 'd2-2' },
-      { name: '신주쿠 오모이데요코초 · 가부키초', area: '2일차 · 신주쿠', cat: 'day2', desc: '레트로 야키토리 골목과 3D 고양이 전광판.<br />저녁 식사부터 밤늦은 돈키호테 쇼핑까지!', fee: '저녁 약 3,500엔', itemId: 'd2-3' },
-      { name: '도쿄 디즈니랜드 (옵션 A)', area: '3일차 · 마이하마', cat: 'day3', desc: '12/31 09:00~21:00 정상 영업!<br />미녀와 야수, 퍼레이드, 성 프로젝션 쇼까지 풀데이.', fee: '성인 11,900엔', itemId: 'd3-2' },
-      { name: '하코네 로프웨이 · 해적선 · 온천 (옵션 B)', area: '3일차 · 하코네', cat: 'day3', desc: '아침 8시 전 출발! 후지산 설경·오와쿠다니·<br />아시노코 해적선·숲속 노천탕(하코네 유료) 완벽 순환.', fee: '프리패스 7,100엔', itemId: 'd3-h2' },
+      { name: '시부야 스크램블 · 파르코 · 미야시타', area: '1일차 · 시부야', cat: 'day1', desc: '도쿄의 상징 스크램블 교차로와 닌텐도·포켓몬스토어.<br />나리타 도착 후 가장 먼저 도쿄의 에너지를 느낍니다.', fee: '무료', itemId: 'd1-2' },
+      { name: '시부야 스카이 (SHIBUYA SKY) 노을', area: '1일차 · 시부야', cat: 'day1', desc: '229m 오픈에어 옥상에서 보는 붉은 노을과 도쿄 야경.<br />12/15 00:00 오픈 · 입장 시 일행 전원 여권 원본 필수!', fee: '성인 2,500엔', itemId: 'd1-3' },
+      { name: '신주쿠 오모이데요코초 · 가부키초', area: '1일차 · 신주쿠', cat: 'day1', desc: '레트로 야키토리 골목과 3D 고양이 전광판.<br />저녁 식사와 돈키호테 쇼핑 후 신주쿠 1박!', fee: '저녁 약 3,500엔', itemId: 'd1-4' },
+      { name: '하코네 오와쿠다니 · 로프웨이', area: '2일차 · 하코네', cat: 'day2', desc: '하코네 프리패스로 타는 등산전차·케이블카·로프웨이!<br />유황 화산 계곡과 검은 달걀, 설산 후지산 절경.', fee: '하코네 프리패스 포함', itemId: 'd2-2' },
+      { name: '아시노코 해적선 & 하코네 신사', area: '2일차 · 하코네', cat: 'day2', desc: '호수 위를 달리는 붉은 해적선과 주홍빛 수상 도리이.<br />모토하코네항에서 H노선 버스로 숙소 앞 직행!', fee: '프리패스 포함', itemId: 'd2-3' },
+      { name: '하코네 만텐노 호시 (満天の星)', area: '2일차 · 오히라다이 (확정)', cat: 'day2', desc: '오히라다이역 도보 1~3분 최고의 접근성!<br />무료 전세(대절) 프라이빗 가족탕에서 겨울 온천 힐링.', fee: '2박차 확정 숙소', itemId: 'd2-4' },
+      { name: '아사쿠사 센소지 · 8층 무료 전망대', area: '3일차 · 아사쿠사', cat: 'day3', desc: '카미나리몬·나카미세 거리와 맞은편 8층 무료 전망대.<br />스미다 리버워크 건너 도쿄 스카이트리까지 연결!', fee: '무료', itemId: 'd3-2' },
+      { name: '도쿄타워 & 롯폰기 케야키자카 야경', area: '3일차 · 미나토구', cat: 'day3', desc: '12/31 오미소카 밤의 붉은 도쿄타워와 은빛 일루미네이션.<br />토시코시 소바 저녁으로 연말 밤을 마무리합니다.', fee: '야경 무료', itemId: 'd3-3' },
       { name: '우에노 아메요코 · 도쿄역 · 면세 키오스크', area: '4일차 · 우에노/공항', cat: 'day4', desc: '1/1 정상 영업하는 시장·돈키호테·도쿄역 쇼핑.<br />스카이라이너 41분 직행 후 면세 키오스크 스캔!', fee: '스카이라이너 2,310엔', itemId: 'd4-1' }
     ];
 
-    // MAP
-    const map = L.map('trip-map', { scrollWheelZoom: false }).setView([35.68, 139.77], 11);
-    const tileEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
+    // MAP (OSM default)
+    const map = L.map('trip-map', { scrollWheelZoom: false }).setView([35.50, 139.60], 9);
     const tileOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 });
+    const tileEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
     const tileGsi = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', { attribution: '&copy; 일본 국토지리원 (GSI)', maxZoom: 18 });
     tileOsm.addTo(map);
     L.control.layers({ '기본 지도 (OSM)': tileOsm, '도로·관광 지도 (Esri)': tileEsri, '일본 상세 지도 (GSI)': tileGsi }, null, { position: 'topright' }).addTo(map);
@@ -814,13 +744,13 @@
     const markerById = {};
     let useGoogleMap = false, gMap = null, gMarkers = [], gPolylines = [], gInfoWindow = null;
     const gMarkerById = {};
+    let currentDay = 'all', selectedItemId = null;
 
     const getGoogleSpotUrl = item => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.lat + ',' + item.lng)}`;
 
     function updateGoogleRouteLink() {
       const linkEl = document.getElementById('gmap-route-link');
-      const all = getItinerary();
-      const items = currentDay === 'all' ? all.filter(it => it.day === 2) : all.filter(it => String(it.day) === String(currentDay));
+      const items = currentDay === 'all' ? ITINERARY.filter(it => it.day === 2) : ITINERARY.filter(it => String(it.day) === String(currentDay));
       if (items.length >= 2) {
         const origin = `${items[0].lat},${items[0].lng}`, dest = `${items[items.length - 1].lat},${items[items.length - 1].lng}`;
         const waypoints = items.slice(1, -1).map(i => `${i.lat},${i.lng}`).join('|');
@@ -862,7 +792,7 @@
         gMarkers.push(marker); gMarkerById[item.id] = marker;
       });
       Object.entries(byDay).forEach(([day, path]) => {
-        if (path.length > 1) gPolylines.push(new google.maps.Polyline({ path, geodesic: true, strokeColor: DAY_META[day].color, strokeOpacity: 0.82, strokeWeight: 3.5, map: gMap }));
+        if (path.length > 1) gPolylines.push(new google.maps.Polyline({ path, geodesic: true, strokeColor: DAY_META[day].color, strokeOpacity: 0.85, strokeWeight: 3.5, map: gMap }));
       });
       if (currentDay === 'all') {
         for (let d = 1; d <= 3; d++) {
@@ -879,8 +809,7 @@
 
     function renderMap() {
       updateGoogleRouteLink();
-      const all = getItinerary();
-      const filtered = currentDay === 'all' ? all : all.filter(it => String(it.day) === String(currentDay));
+      const filtered = currentDay === 'all' ? ITINERARY : ITINERARY.filter(it => String(it.day) === String(currentDay));
       if (useGoogleMap && gMap) { renderGoogleMap(filtered); return; }
       markerLayer.clearLayers(); routeLayer.clearLayers(); Object.keys(markerById).forEach(k => delete markerById[k]);
       const bounds = [], byDay = {};
@@ -903,7 +832,7 @@
       } else {
         const dayNum = Number(currentDay);
         if (dayNum > 1) {
-          const prevItems = all.filter(it => it.day === dayNum - 1), currItems = all.filter(it => it.day === dayNum);
+          const prevItems = ITINERARY.filter(it => it.day === dayNum - 1), currItems = ITINERARY.filter(it => it.day === dayNum);
           if (prevItems.length && currItems.length) {
             L.polyline([[prevItems[prevItems.length - 1].lat, prevItems[prevItems.length - 1].lng], [currItems[0].lat, currItems[0].lng]], {
               color: DAY_META[dayNum].color, weight: 2.5, opacity: 0.45, dashArray: '4, 7'
@@ -920,7 +849,7 @@
       const activate = () => {
         useGoogleMap = true; document.getElementById('trip-map').style.display = 'none'; document.getElementById('google-map').style.display = 'block';
         document.getElementById('gmap-key-clear').style.display = 'inline-block'; document.getElementById('gmap-key-bar').classList.remove('open');
-        if (!gMap) { gMap = new google.maps.Map(document.getElementById('google-map'), { center: { lat: 35.68, lng: 139.77 }, zoom: 11, mapTypeControl: true, streetViewControl: false }); gInfoWindow = new google.maps.InfoWindow(); }
+        if (!gMap) { gMap = new google.maps.Map(document.getElementById('google-map'), { center: { lat: 35.50, lng: 139.60 }, zoom: 9, mapTypeControl: true, streetViewControl: false }); gInfoWindow = new google.maps.InfoWindow(); }
         renderMap();
       };
       if (window.google && window.google.maps) { activate(); return; }
@@ -942,17 +871,10 @@
     });
 
     function renderTimetable() {
-      const all = getItinerary();
-      window.ITINERARY = all;
       const container = document.getElementById('timetable-container');
       const daysToShow = currentDay === 'all' ? [1, 2, 3, 4] : [Number(currentDay)];
-
-      DAY_META[3] = day3Option === 'disney'
-        ? { title: '3일차 · 12/31(목) 도쿄 디즈니랜드 풀데이 (09:00~21:00)', sub: '연말 정상 영업! 사전 예매 티켓 + DPA로 인기 기구 정복', color: '#287a5e' }
-        : { title: '3일차 · 12/31(목) 하코네 온천 (아침 8시 전 출발!)', sub: '로망스카 → 오와쿠다니 → 아시노코 해적선 → 숲속 노천온천', color: '#287a5e' };
-
       container.innerHTML = daysToShow.map(day => {
-        const meta = DAY_META[day], items = all.filter(i => i.day === day);
+        const meta = DAY_META[day], items = ITINERARY.filter(i => i.day === day);
         return `
           <div class="day-group">
             <div class="day-group-header">
@@ -986,28 +908,13 @@
       selectedItemId = id;
       document.querySelectorAll('.timeline-item').forEach(el => el.classList.toggle('selected', el.dataset.id === id));
       if (useGoogleMap && gMap) {
-        const gm = gMarkerById[id], item = getItinerary().find(i => i.id === id);
+        const gm = gMarkerById[id], item = ITINERARY.find(i => i.id === id);
         if (gm && item && panMap) { gMap.panTo(gm.getPosition()); gMap.setZoom(13); gInfoWindow.setContent(buildPopupHtml(item)); gInfoWindow.open(gMap, gm); }
         return;
       }
       const marker = markerById[id];
       if (marker && panMap) { map.flyTo(marker.getLatLng(), 13, { duration: 0.6 }); marker.openPopup(); }
     }
-
-    // Day 3 Option Switcher
-    document.querySelectorAll('.day3-btn').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('.day3-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      day3Option = btn.dataset.opt;
-      document.getElementById('sum-day3-text').textContent = day3Option === 'disney' ? '도쿄 디즈니랜드 풀데이 (09~21시)' : '하코네 · 아침 8시 전 출발 + 온천';
-      document.getElementById('day3-banner-desc').innerHTML = day3Option === 'disney'
-        ? '현재 <b>도쿄 디즈니랜드</b> 코스를 보고 있습니다. (3박 아사쿠사·우에노 연박 기준 · 짐 이동 없음!)'
-        : '현재 <b>하코네 온천 (아침 8시 전 출발)</b> 코스를 보고 있습니다. (당일치기 노천온천 또는 하코네 료칸 1박 선택!)';
-      document.getElementById('legend-day3').textContent = day3Option === 'disney' ? '디즈니' : '하코네';
-      selectedItemId = null;
-      renderTimetable();
-      renderMap();
-    }));
 
     document.querySelectorAll('.day-tab').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
@@ -1024,7 +931,7 @@
           <div>
             <div class="spot-card-top">
               <div><h4>${s.name}</h4><div class="spot-area">${s.area}</div></div>
-              <span class="badge spot">${s.cat === 'day1' ? '1일차' : s.cat === 'day2' ? '2일차' : s.cat === 'day3' ? '3일차' : '4일차'}</span>
+              <span class="badge ${s.cat === 'day2' ? 'onsen' : 'spot'}">${s.cat === 'day1' ? '1일차' : s.cat === 'day2' ? '2일차' : s.cat === 'day3' ? '3일차' : '4일차'}</span>
             </div>
             <p class="spot-desc" style="margin-top:10px;">${s.desc}</p>
           </div>
@@ -1035,19 +942,12 @@
         </article>
       `).join('');
       grid.querySelectorAll('.locate-btn').forEach(btn => btn.addEventListener('click', () => {
-        const targetId = btn.dataset.item;
-        // Auto-switch Day 3 option if user clicks Hakone or Disney card
-        if (targetId.startsWith('d3-h') && day3Option !== 'hakone') {
-          document.querySelector('.day3-btn[data-opt="hakone"]').click();
-        } else if ((targetId === 'd3-1' || targetId === 'd3-2' || targetId === 'd3-3') && day3Option !== 'disney') {
-          document.querySelector('.day3-btn[data-opt="disney"]').click();
-        }
         if (currentDay !== 'all') {
           currentDay = 'all'; document.querySelectorAll('.day-tab').forEach(b => b.classList.toggle('active', b.dataset.day === 'all'));
           renderTimetable(); renderMap();
         }
         document.getElementById('schedule-map').scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => highlightItem(targetId, true), 350);
+        setTimeout(() => highlightItem(btn.dataset.item, true), 350);
       }));
     }
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
